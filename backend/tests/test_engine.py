@@ -3,6 +3,7 @@ from fastapi.testclient import TestClient
 from app import scoring
 from app.attack_paths import compute_paths
 from app.detection import run_detections
+from app.events import generate_events
 from app.main import app
 from app.rules import topology
 from app.scanner import scan_text
@@ -96,3 +97,12 @@ def test_api_flow():
         d = c.get("/api/drift").json()
         assert d["drifted"] and d["changes"][0]["regression"] is True
         assert c.get("/api/passport").json()["grade"] in "ABCD"
+
+
+def test_unexpected_access_evidence_includes_the_preceding_local_login():
+    df = generate_events()
+    det = next(d for d in run_detections(df) if d["rule"] == "unexpected_access")
+    ev = df[df.event_id.isin(det["event_ids"])].sort_values("timestamp")
+    first = ev.iloc[0]
+    assert (first.country, first.event_type) == ("IN", "auth_success")
+    assert ev.iloc[1].country != "IN"

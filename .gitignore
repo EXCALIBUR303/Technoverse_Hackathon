@@ -11,3 +11,4 @@ frontend/.next/
 frontend/node_modules/
 test-results/
 frontend/e2e/shots/
+.claude/launch.json

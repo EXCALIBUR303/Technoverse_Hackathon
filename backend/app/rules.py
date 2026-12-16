@@ -4,8 +4,9 @@ from functools import lru_cache
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-RULES_PATH = ROOT / "shared" / "scoring-rules.json"
 DATA = Path(__file__).resolve().parent / "data"
+_SHARED_RULES = ROOT / "shared" / "scoring-rules.json"
+RULES_PATH = _SHARED_RULES if _SHARED_RULES.exists() else DATA / "scoring-rules.json"
 
 
 @lru_cache

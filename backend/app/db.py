@@ -7,8 +7,10 @@ from datetime import datetime
 from sqlalchemy import JSON, DateTime, Integer, String, create_engine, select
 from sqlalchemy.orm import DeclarativeBase, Mapped, Session, mapped_column
 
-URL = os.getenv("DATABASE_URL", "sqlite:///./configshield.db")
+DEFAULT_DB = "sqlite:////tmp/configshield.db" if os.getenv("VERCEL") else "sqlite:///./configshield.db"
+URL = os.getenv("DATABASE_URL", DEFAULT_DB)
 engine = create_engine(URL, connect_args={"check_same_thread": False} if URL.startswith("sqlite") else {})
+_initialized = False
 
 
 class Base(DeclarativeBase):
@@ -47,10 +49,14 @@ class Baseline(Base):
 
 
 def init_db() -> None:
+    global _initialized
     Base.metadata.create_all(engine)
+    _initialized = True
 
 
 def session() -> Session:
+    if not _initialized:
+        init_db()
     return Session(engine)
 
 

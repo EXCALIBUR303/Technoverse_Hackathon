@@ -1,5 +1,5 @@
 {
-  "generator": "Tripo Studio MCP (manual/Antigravity step)",
+  "generator": "Tripo Studio MCP",
   "assets": [
     {
       "id": "network-core",
@@ -19,12 +19,13 @@
       ],
       "scale": 1.2,
       "path": "models/core/network-core.glb",
-      "status": "pending",
-      "tripo_task_id": null,
-      "polycount": null,
-      "texture_info": null,
-      "optimized": false,
-      "source": "Tripo Studio (pending)"
+      "status": "ready",
+      "tripo_task_id": "01a27dc7-fe2e-75b0-b5f9-7a049ebaee16",
+      "polycount": 24670,
+      "texture_info": "3 PBR maps, 1K export",
+      "optimized": true,
+      "source": "Tripo Studio MCP (text-to-model, HD v3.1)",
+      "poster": "models/posters/network-core.webp"
     },
     {
       "id": "server-rack",
@@ -44,12 +45,12 @@
       ],
       "scale": 1.0,
       "path": "models/infrastructure/server-rack.glb",
-      "status": "pending",
-      "tripo_task_id": null,
-      "polycount": null,
-      "texture_info": null,
-      "optimized": false,
-      "source": "Tripo Studio (pending)"
+      "status": "ready",
+      "tripo_task_id": "01a27dc9-0252-75e5-8086-6eda178eeaf2",
+      "polycount": 18552,
+      "texture_info": "3 PBR maps, 1K export",
+      "optimized": true,
+      "source": "Tripo Studio MCP (text-to-model, HD v3.1)"
     },
     {
       "id": "gateway-router",
@@ -69,12 +70,12 @@
       ],
       "scale": 1.0,
       "path": "models/infrastructure/gateway-router.glb",
-      "status": "pending",
-      "tripo_task_id": null,
-      "polycount": null,
-      "texture_info": null,
-      "optimized": false,
-      "source": "Tripo Studio (pending)"
+      "status": "ready",
+      "tripo_task_id": "01a27dc9-0676-7bd1-8ed2-9e7d29dac3cc",
+      "polycount": 17016,
+      "texture_info": "3 PBR maps, 1K export",
+      "optimized": true,
+      "source": "Tripo Studio MCP (text-to-model, HD v3.1)"
     },
     {
       "id": "firewall",
@@ -94,12 +95,12 @@
       ],
       "scale": 1.0,
       "path": "models/infrastructure/firewall.glb",
-      "status": "pending",
-      "tripo_task_id": null,
-      "polycount": null,
-      "texture_info": null,
-      "optimized": false,
-      "source": "Tripo Studio (pending)"
+      "status": "ready",
+      "tripo_task_id": "01a27dc9-0aec-77bb-a626-8ac334d9f1f8",
+      "polycount": 17092,
+      "texture_info": "3 PBR maps, 1K export",
+      "optimized": true,
+      "source": "Tripo Studio MCP (text-to-model, HD v3.1)"
     },
     {
       "id": "workstation",
@@ -119,12 +120,12 @@
       ],
       "scale": 1.0,
       "path": "models/infrastructure/workstation.glb",
-      "status": "pending",
-      "tripo_task_id": null,
-      "polycount": null,
-      "texture_info": null,
-      "optimized": false,
-      "source": "Tripo Studio (pending)"
+      "status": "ready",
+      "tripo_task_id": "01a27dc9-0ea2-750a-9ddd-6ad9805036c9",
+      "polycount": 17200,
+      "texture_info": "3 PBR maps, 1K export",
+      "optimized": true,
+      "source": "Tripo Studio MCP (text-to-model, HD v3.1)"
     },
     {
       "id": "cloud-infra",
@@ -143,12 +144,12 @@
       ],
       "scale": 1.0,
       "path": "models/infrastructure/cloud-infra.glb",
-      "status": "pending",
-      "tripo_task_id": null,
-      "polycount": null,
-      "texture_info": null,
-      "optimized": false,
-      "source": "Tripo Studio (pending)"
+      "status": "ready",
+      "tripo_task_id": "01a27dc9-1287-74d5-a1f1-b048c6a2fdfc",
+      "polycount": 18300,
+      "texture_info": "3 PBR maps, 1K export",
+      "optimized": true,
+      "source": "Tripo Studio MCP (text-to-model, HD v3.1)"
     },
     {
       "id": "data-vault",
@@ -168,12 +169,12 @@
       ],
       "scale": 1.0,
       "path": "models/infrastructure/data-vault.glb",
-      "status": "pending",
-      "tripo_task_id": null,
-      "polycount": null,
-      "texture_info": null,
-      "optimized": false,
-      "source": "Tripo Studio (pending)"
+      "status": "ready",
+      "tripo_task_id": "01a27dca-8857-78bb-9fe8-c846bf417b28",
+      "polycount": 18482,
+      "texture_info": "3 PBR maps, 1K export",
+      "optimized": true,
+      "source": "Tripo Studio MCP (text-to-model, HD v3.1)"
     },
     {
       "id": "security-checkpoint",
@@ -193,12 +194,12 @@
       ],
       "scale": 1.0,
       "path": "models/infrastructure/security-checkpoint.glb",
-      "status": "pending",
-      "tripo_task_id": null,
-      "polycount": null,
-      "texture_info": null,
-      "optimized": false,
-      "source": "Tripo Studio (pending)"
+      "status": "ready",
+      "tripo_task_id": "01a27dcd-2b9f-74c9-86ae-17597c579341",
+      "polycount": 12584,
+      "texture_info": "3 PBR maps, 1K export",
+      "optimized": true,
+      "source": "Tripo Studio MCP (text-to-model, HD v3.1)"
     },
     {
       "id": "infra-module",
@@ -243,12 +244,12 @@
       ],
       "scale": 1.0,
       "path": "models/security/digital-shield.glb",
-      "status": "pending",
-      "tripo_task_id": null,
-      "polycount": null,
-      "texture_info": null,
-      "optimized": false,
-      "source": "Tripo Studio (pending)"
+      "status": "ready",
+      "tripo_task_id": "01a27dca-9189-743c-a06a-0c0e051e7ebe",
+      "polycount": 14702,
+      "texture_info": "3 PBR maps, 1K export",
+      "optimized": true,
+      "source": "Tripo Studio MCP (text-to-model, HD v3.1)"
     },
     {
       "id": "security-lock",
@@ -268,12 +269,12 @@
       ],
       "scale": 1.0,
       "path": "models/security/security-lock.glb",
-      "status": "pending",
-      "tripo_task_id": null,
-      "polycount": null,
-      "texture_info": null,
-      "optimized": false,
-      "source": "Tripo Studio (pending)"
+      "status": "ready",
+      "tripo_task_id": "01a27dcb-5336-7276-a93a-91c64d1bc1f7",
+      "polycount": 14208,
+      "texture_info": "3 PBR maps, 1K export",
+      "optimized": true,
+      "source": "Tripo Studio MCP (text-to-model, HD v3.1)"
     },
     {
       "id": "auth-gateway",
@@ -293,12 +294,12 @@
       ],
       "scale": 1.0,
       "path": "models/security/auth-gateway.glb",
-      "status": "pending",
-      "tripo_task_id": null,
-      "polycount": null,
-      "texture_info": null,
-      "optimized": false,
-      "source": "Tripo Studio (pending)"
+      "status": "ready",
+      "tripo_task_id": "01a27dca-8d5b-79ed-9aaa-33b25e9f3102",
+      "polycount": 17730,
+      "texture_info": "3 PBR maps, 1K export",
+      "optimized": true,
+      "source": "Tripo Studio MCP (text-to-model, HD v3.1)"
     },
     {
       "id": "identity-vault",
@@ -317,12 +318,13 @@
       ],
       "scale": 1.0,
       "path": "models/security/identity-vault.glb",
-      "status": "pending",
-      "tripo_task_id": null,
-      "polycount": null,
-      "texture_info": null,
-      "optimized": false,
-      "source": "Tripo Studio (pending)"
+      "status": "ready",
+      "tripo_task_id": "01a27dcb-5733-7422-a9d7-11b879533c32",
+      "polycount": 17972,
+      "texture_info": "3 PBR maps, 1K export",
+      "optimized": true,
+      "source": "Tripo Studio MCP (text-to-model, HD v3.1)",
+      "poster": "models/posters/identity-vault.webp"
     },
     {
       "id": "data-protection",
@@ -341,12 +343,12 @@
       ],
       "scale": 1.0,
       "path": "models/security/data-protection.glb",
-      "status": "pending",
-      "tripo_task_id": null,
-      "polycount": null,
-      "texture_info": null,
-      "optimized": false,
-      "source": "Tripo Studio (pending)"
+      "status": "ready",
+      "tripo_task_id": "01a27dcd-2f9d-7854-99c2-0163e2648e1c",
+      "polycount": 14606,
+      "texture_info": "3 PBR maps, 1K export",
+      "optimized": true,
+      "source": "Tripo Studio MCP (text-to-model, HD v3.1)"
     },
     {
       "id": "inspection-device",
@@ -366,12 +368,13 @@
       ],
       "scale": 1.0,
       "path": "models/security/inspection-device.glb",
-      "status": "pending",
-      "tripo_task_id": null,
-      "polycount": null,
-      "texture_info": null,
-      "optimized": false,
-      "source": "Tripo Studio (pending)"
+      "status": "ready",
+      "tripo_task_id": "01a27dcd-3397-7554-8623-6af851e5dd64",
+      "polycount": 13698,
+      "texture_info": "3 PBR maps, 1K export",
+      "optimized": true,
+      "source": "Tripo Studio MCP (text-to-model, HD v3.1)",
+      "poster": "models/posters/inspection-device.webp"
     },
     {
       "id": "access-terminal",
@@ -391,12 +394,12 @@
       ],
       "scale": 1.0,
       "path": "models/security/access-terminal.glb",
-      "status": "pending",
-      "tripo_task_id": null,
-      "polycount": null,
-      "texture_info": null,
-      "optimized": false,
-      "source": "Tripo Studio (pending)"
+      "status": "ready",
+      "tripo_task_id": "01a27dcd-3784-7725-89d1-62980ad25904",
+      "polycount": 11022,
+      "texture_info": "3 PBR maps, 1K export",
+      "optimized": true,
+      "source": "Tripo Studio MCP (text-to-model, HD v3.1)"
     },
     {
       "id": "nova-core",
@@ -417,12 +420,12 @@
       ],
       "scale": 1.0,
       "path": "models/nova/nova-core.glb",
-      "status": "pending",
-      "tripo_task_id": null,
-      "polycount": null,
-      "texture_info": null,
-      "optimized": false,
-      "source": "Tripo Studio (pending)"
+      "status": "ready",
+      "tripo_task_id": "01a27dca-96e1-7467-9606-f1086dd252da",
+      "polycount": 24388,
+      "texture_info": "3 PBR maps, 1K export",
+      "optimized": true,
+      "source": "Tripo Studio MCP (text-to-model, HD v3.1)"
     },
     {
       "id": "phishing-mailbox",
@@ -441,12 +444,13 @@
       ],
       "scale": 1.0,
       "path": "models/missions/phishing-mailbox.glb",
-      "status": "pending",
-      "tripo_task_id": null,
-      "polycount": null,
-      "texture_info": null,
-      "optimized": false,
-      "source": "Tripo Studio (pending)"
+      "status": "ready",
+      "tripo_task_id": "01a27dcd-2051-797f-af37-6eb4dc3c9561",
+      "polycount": 11222,
+      "texture_info": "3 PBR maps, 1K export",
+      "optimized": true,
+      "source": "Tripo Studio MCP (text-to-model, HD v3.1)",
+      "poster": "models/posters/phishing-mailbox.webp"
     },
     {
       "id": "phishing-billboard",
@@ -465,12 +469,12 @@
       ],
       "scale": 1.0,
       "path": "models/missions/phishing-billboard.glb",
-      "status": "pending",
-      "tripo_task_id": null,
-      "polycount": null,
-      "texture_info": null,
-      "optimized": false,
-      "source": "Tripo Studio (pending)"
+      "status": "ready",
+      "tripo_task_id": "01a27dcd-3b3e-7037-8a74-c782956f72df",
+      "polycount": 9940,
+      "texture_info": "3 PBR maps, 1K export",
+      "optimized": true,
+      "source": "Tripo Studio MCP (text-to-model, HD v3.1)"
     },
     {
       "id": "privacy-scanner",
@@ -489,12 +493,13 @@
       ],
       "scale": 1.0,
       "path": "models/missions/privacy-scanner.glb",
-      "status": "pending",
-      "tripo_task_id": null,
-      "polycount": null,
-      "texture_info": null,
-      "optimized": false,
-      "source": "Tripo Studio (pending)"
+      "status": "ready",
+      "tripo_task_id": "01a27dcd-245c-7056-9beb-b8b8c518dc0c",
+      "polycount": 13414,
+      "texture_info": "3 PBR maps, 1K export",
+      "optimized": true,
+      "source": "Tripo Studio MCP (text-to-model, HD v3.1)",
+      "poster": "models/posters/privacy-scanner.webp"
     },
     {
       "id": "incident-beacon",
@@ -514,12 +519,12 @@
       ],
       "scale": 1.0,
       "path": "models/missions/incident-beacon.glb",
-      "status": "pending",
-      "tripo_task_id": null,
-      "polycount": null,
-      "texture_info": null,
-      "optimized": false,
-      "source": "Tripo Studio (pending)"
+      "status": "ready",
+      "tripo_task_id": "01a27dcd-2800-7af5-925e-9c0ba310aa5a",
+      "polycount": 7628,
+      "texture_info": "3 PBR maps, 1K export",
+      "optimized": true,
+      "source": "Tripo Studio MCP (text-to-model, HD v3.1)"
     },
     {
       "id": "network-cable",

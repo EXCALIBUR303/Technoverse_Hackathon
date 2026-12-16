@@ -91,7 +91,7 @@ def run_detections(df: pd.DataFrame | None = None) -> list[dict]:
         if len(foreign) and len(dl):
             dets.append(_det(f"DET-GEO-{user}", "unexpected_access", "Unexpected access pattern", "critical", "cloud-storage", foreign.timestamp.min(),
                              f"'{user}' accessed cloud storage from {foreign.iloc[0]['country']} ({foreign.iloc[0]['source_ip']}) minutes after a local login, then bulk-downloaded data",
-                             "Simulate temporary account protection and revoke active sessions.", pd.concat([g[g.country == 'IN'].tail(1), foreign]).sort_values("timestamp"),
+                             "Simulate temporary account protection and revoke active sessions.", pd.concat([g[(g.country == 'IN') & (g.timestamp < foreign.timestamp.min())].tail(1), foreign]).sort_values("timestamp"),
                              {"country": foreign.iloc[0]["country"]}, user, foreign.iloc[0]["source_ip"],
                              "Two nearby logins from far-apart locations suggest a stolen session."))
 

@@ -15,11 +15,14 @@
 - **4 missions** (Phishing Street, Identity Vault, Network Control, Privacy Lab) with saved answers, results and a Learning page.
 - **Cyber World**: interactive 2D network map **and** a React Three Fiber stage.
 
+## 3D assets
+20 of 22 planned models were generated with Tripo Studio and live in `frontend/public/models/` (about 14 MB).
+`infra-module` and `network-cable` were intentionally skipped (network links are drawn as SVG). None are rigged.
+
 ## What is NOT done yet
-- **No Tripo 3D models exist yet.** The cloud session that built this had no Tripo MCP. All 22 assets are `pending` in
-  `frontend/public/models/manifest.json`; the 3D stage shows honest "asset pending" cards. See `docs/3D_ASSET_PIPELINE.md`.
-- Motion Plus is intentionally deferred. UI/UX polish is planned in Antigravity.
-- NOVA live mode is untested here (no API key).
+- NOVA live mode (Gemini) is untested: no API key. Demo mode is labelled in the UI.
+- Motion Plus is intentionally deferred.
+- No auth or multi-user support. Only SQLite has been exercised.
 
 ## Run it
 ```bash
@@ -37,6 +40,6 @@ browser smoke: start both servers on the production build (`npm run build && npx
 `.mcp.json` (Claude Code) and `.agents/mcp_config.json` (Antigravity) point at `https://msapi.tripo3d.ai/mcp`, and the
 `tripo-studio-mcp` skill is installed in `.claude/skills/`. **You must complete the OAuth sign-in yourself** (browser) — see the pipeline doc.
 
-Docs: `docs/ARCHITECTURE.md` · `DESIGN_SYSTEM.md` · `3D_ASSET_PIPELINE.md` · `ASSET_INVENTORY.md` · `API.md` · `SECURITY_SIMULATION.md` · `DEVELOPMENT_STATUS.md`
+Docs: `docs/ARCHITECTURE.md` · `DESIGN_SYSTEM.md` (art direction: `../DESIGN.md`) · `3D_ASSET_PIPELINE.md` · `ASSET_INVENTORY.md` · `API.md` · `SECURITY_SIMULATION.md` · `DEVELOPMENT_STATUS.md`
 
 *Educational training simulation. Not a certified security audit or a real vulnerability scanner.*
