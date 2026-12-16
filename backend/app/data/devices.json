@@ -1,0 +1,25 @@
+{
+  "devices": [
+    {"id": "core", "name": "Network Core", "kind": "core", "criticality": 3, "settings": ["rate_limiting"], "zone": "internal",
+     "default_config": {"rate_limiting": true}, "position": [0, 0]},
+    {"id": "firewall", "name": "Perimeter Firewall", "kind": "firewall", "criticality": 3, "settings": ["admin_exposed", "rate_limiting"], "zone": "edge",
+     "default_config": {"admin_exposed": false, "rate_limiting": true}, "position": [-1, -0.2]},
+    {"id": "app-gateway", "name": "Application Gateway", "kind": "gateway", "criticality": 3, "settings": ["debug", "https_enforced", "security_headers", "admin_exposed", "rate_limiting"], "zone": "dmz",
+     "default_config": {"debug": true, "https_enforced": true, "security_headers": false, "admin_exposed": true, "rate_limiting": true}, "position": [-0.55, 0.45]},
+    {"id": "identity-gateway", "name": "Identity Gateway", "kind": "auth", "criticality": 4, "settings": ["mfa", "rate_limiting", "https_enforced"], "zone": "internal",
+     "default_config": {"mfa": false, "rate_limiting": false, "https_enforced": true}, "position": [0.55, 0.45]},
+    {"id": "web-server", "name": "Web Server Rack", "kind": "server", "criticality": 2, "settings": ["debug", "https_enforced", "security_headers"], "zone": "dmz",
+     "default_config": {"debug": false, "https_enforced": true, "security_headers": true}, "position": [-0.5, -0.6]},
+    {"id": "data-vault", "name": "Data Vault", "kind": "storage", "criticality": 4, "settings": ["admin_exposed", "https_enforced"], "zone": "internal",
+     "default_config": {"admin_exposed": false, "https_enforced": true}, "position": [0.6, -0.55]},
+    {"id": "workstation", "name": "Analyst Workstation", "kind": "workstation", "criticality": 1, "settings": ["mfa", "https_enforced"], "zone": "internal",
+     "default_config": {"mfa": true, "https_enforced": true}, "position": [1, 0]},
+    {"id": "cloud-storage", "name": "Cloud Storage", "kind": "cloud", "criticality": 2, "settings": ["mfa", "https_enforced", "admin_exposed"], "zone": "cloud",
+     "default_config": {"mfa": true, "https_enforced": true, "admin_exposed": false}, "position": [0, 1]}
+  ],
+  "edges": [
+    ["firewall", "core"], ["firewall", "app-gateway"], ["app-gateway", "web-server"],
+    ["app-gateway", "core"], ["core", "identity-gateway"], ["core", "data-vault"],
+    ["identity-gateway", "workstation"], ["core", "cloud-storage"], ["identity-gateway", "data-vault"]
+  ]
+}

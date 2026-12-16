@@ -1,0 +1,10 @@
+[
+  {"id": "flashlight-pro", "name": "FlashBeam Pro (fictional)", "purpose": "Turn the phone flashlight on and off",
+   "permissions": ["camera", "contacts", "location_precise", "microphone", "network"], "needed": ["camera"], "shares_data_with_third_parties": true},
+  {"id": "route-buddy", "name": "RouteBuddy Maps (fictional)", "purpose": "Navigation and live traffic",
+   "permissions": ["location_precise", "network", "notifications"], "needed": ["location_precise", "network", "notifications"], "shares_data_with_third_parties": false},
+  {"id": "notes-plus", "name": "NotesPlus (fictional)", "purpose": "Take and sync personal notes",
+   "permissions": ["storage_all", "contacts", "network", "calendar"], "needed": ["network"], "shares_data_with_third_parties": true},
+  {"id": "pay-quick", "name": "PayQuick Wallet (fictional)", "purpose": "Pay merchants by QR code",
+   "permissions": ["camera", "network", "sms", "location_coarse"], "needed": ["camera", "network"], "shares_data_with_third_parties": false}
+]

@@ -1,0 +1,90 @@
+[
+  {
+    "id": "phishing-street", "title": "Phishing Street", "category": "Social engineering", "difficulty": "Beginner", "minutes": 8,
+    "tagline": "Walk the street and judge every message that lands in the mailbox.",
+    "objectives": ["Spot sender and URL red flags", "Recognise urgency and authority pressure", "Choose the safe response"],
+    "environment": "phishing_street",
+    "steps": [
+      {"id": "s1", "kind": "email", "prompt": "Is this email legitimate or phishing?",
+       "artifact": {"from": "it-support@northwind-secure-login.example", "subject": "URGENT: Your mailbox will be deleted in 2 hours", "body": "Dear user, verify your password now at http://northwind-secure-login.example/verify or lose access permanently."},
+       "choices": [{"id": "phish", "label": "Phishing"}, {"id": "legit", "label": "Legitimate"}], "answer": "phish",
+       "explanation": "Urgency, a threat of loss, a look-alike domain and an HTTP login link are classic phishing signals."},
+      {"id": "s2", "kind": "url", "prompt": "Which link is the safest to click?",
+       "artifact": {"context": "You expect a message from Northwind HR (real domain: northwind.example)."},
+       "choices": [{"id": "a", "label": "https://hr.northwind.example/benefits"}, {"id": "b", "label": "https://northwind.example.hr-benefits.example/login"}, {"id": "c", "label": "http://northvvind.example/benefits"}], "answer": "a",
+       "explanation": "Only option A has northwind.example as the registrable domain over HTTPS. B hides it as a subdomain of another domain; C uses 'vv' to imitate 'w'."},
+      {"id": "s3", "kind": "email", "prompt": "A colleague's email asks you to urgently buy gift cards and send the codes. What do you do?",
+       "artifact": {"from": "ceo.northwind@gmail.example", "subject": "Quick favour", "body": "I'm in a meeting and can't talk. Buy 5 gift cards for a client and reply with the codes. I'll reimburse you."},
+       "choices": [{"id": "reply", "label": "Reply with the codes"}, {"id": "verify", "label": "Verify through a separate trusted channel and report it"}, {"id": "ignore", "label": "Delete it and say nothing"}], "answer": "verify",
+       "explanation": "Authority impersonation plus secrecy is business-email-compromise. Verify out-of-band and report so others are warned."},
+      {"id": "s4", "kind": "email", "prompt": "This message comes from a known vendor, mentions a real project and links to your normal portal. Classify it.",
+       "artifact": {"from": "billing@vendor.northwind.example", "subject": "Invoice 2291 for the Q1 audit project", "body": "Attached is the invoice we discussed on Tuesday. Pay through the usual portal: https://portal.northwind.example."},
+       "choices": [{"id": "phish", "label": "Phishing"}, {"id": "legit", "label": "Likely legitimate"}], "answer": "legit",
+       "explanation": "Expected context, matching domain, no pressure and an HTTPS link to the known portal. Not every email is an attack; still use the portal, not the attachment."}
+    ]
+  },
+  {
+    "id": "identity-vault", "title": "Identity Vault", "category": "Identity & access", "difficulty": "Intermediate", "minutes": 10,
+    "tagline": "Guard the vault: passwords, MFA and suspicious sign-ins.",
+    "objectives": ["Judge password strength", "Explain why MFA matters", "Spot suspicious identity events"],
+    "environment": "identity_vault",
+    "steps": [
+      {"id": "s1", "kind": "choice", "prompt": "Which password is strongest?", "artifact": {},
+       "choices": [{"id": "a", "label": "Summer2025!"}, {"id": "b", "label": "correct-horse-battery-staple-lantern"}, {"id": "c", "label": "P@ssw0rd"}], "answer": "b",
+       "explanation": "Length and unpredictability beat clever substitutions. A long random passphrase is far harder to guess than a common pattern."},
+      {"id": "s2", "kind": "log", "prompt": "What does this log pattern most likely show?",
+       "artifact": {"lines": ["06:41 FAIL s.patel 198.51.100.23", "06:42 FAIL s.patel 198.51.100.23", "06:42 FAIL s.patel 198.51.100.23", "06:43 FAIL s.patel 198.51.100.23", "06:44 OK   s.patel 198.51.100.23"]},
+       "choices": [{"id": "typo", "label": "A user mistyping once or twice"}, {"id": "brute", "label": "Brute-force attempts that finally succeeded"}, {"id": "mfa", "label": "A routine MFA prompt"}], "answer": "brute",
+       "explanation": "Many failures in minutes from one external IP followed by success means a guess probably worked. Contain the account and require MFA."},
+      {"id": "s3", "kind": "choice", "prompt": "An attacker has a user's password but the account has MFA. What happens?", "artifact": {},
+       "choices": [{"id": "in", "label": "They log in immediately"}, {"id": "blocked", "label": "They are stopped without the second factor"}, {"id": "nothing", "label": "MFA only protects mobile apps"}], "answer": "blocked",
+       "explanation": "MFA adds something the attacker doesn't have. It is one of the highest-value controls, though prompt-bombing can still trick users."},
+      {"id": "s4", "kind": "log", "prompt": "Which event should you investigate first?",
+       "artifact": {"lines": ["A) 09:10 login m.chen 10.0.1.22 (usual office IP)", "B) 03:12 admin role granted to svc-temp by j.okafor", "C) 10:02 password change by l.rossi (self-service)"]},
+       "choices": [{"id": "A", "label": "A"}, {"id": "B", "label": "B"}, {"id": "C", "label": "C"}], "answer": "B",
+       "explanation": "A privileged grant at 03:12 outside business hours to a temporary account is the unusual, high-impact event."}
+    ]
+  },
+  {
+    "id": "network-control", "title": "Network Control", "category": "Network defence", "difficulty": "Advanced", "minutes": 12,
+    "tagline": "Trace suspicious activity across the network and contain it.",
+    "objectives": ["Identify affected devices", "Read a port-scan pattern", "Choose proportionate containment"],
+    "environment": "network_control",
+    "steps": [
+      {"id": "s1", "kind": "log", "prompt": "What is this traffic pattern?",
+       "artifact": {"lines": ["192.0.2.50 -> data-vault :21 SYN", "192.0.2.50 -> data-vault :22 SYN", "192.0.2.50 -> data-vault :445 SYN", "192.0.2.50 -> data-vault :3306 SYN", "192.0.2.50 -> data-vault :5432 SYN"]},
+       "choices": [{"id": "scan", "label": "Port scanning / reconnaissance"}, {"id": "backup", "label": "A normal backup job"}, {"id": "ddos", "label": "A denial-of-service flood"}], "answer": "scan",
+       "explanation": "One source probing many distinct ports in seconds is reconnaissance, not volume-based flooding."},
+      {"id": "s2", "kind": "choice", "prompt": "Which device is most exposed in the simulation: it has an exposed admin endpoint and DEBUG on?", "artifact": {},
+       "choices": [{"id": "app-gateway", "label": "Application Gateway"}, {"id": "workstation", "label": "Analyst Workstation"}, {"id": "core", "label": "Network Core"}], "answer": "app-gateway",
+       "explanation": "The Application Gateway carries both DEBUG and an exposed admin endpoint in the default simulation state (see the Attack Paths screen)."},
+      {"id": "s3", "kind": "choice", "prompt": "The scan targets the Data Vault. Best proportionate first containment?", "artifact": {},
+       "choices": [{"id": "block", "label": "Block the source IP at the firewall and monitor"}, {"id": "shutdown", "label": "Shut down the whole network"}, {"id": "wait", "label": "Wait to see if it escalates"}], "answer": "block",
+       "explanation": "Block the single source and keep watching. Shutting everything down is disproportionate; waiting gives the attacker time."},
+      {"id": "s4", "kind": "choice", "prompt": "After containment, what should you do next?", "artifact": {},
+       "choices": [{"id": "review", "label": "Review logs for the same IP in other systems and document the incident"}, {"id": "close", "label": "Close the incident immediately"}, {"id": "blame", "label": "Find which user to blame"}], "answer": "review",
+       "explanation": "Check scope (other systems) and document findings so lessons feed back into detection and configuration."}
+    ]
+  },
+  {
+    "id": "privacy-lab", "title": "Privacy Lab", "category": "Privacy & data", "difficulty": "Beginner", "minutes": 8,
+    "tagline": "Audit fictional apps and decide what data they really need.",
+    "objectives": ["Match permissions to purpose", "Identify excessive data collection", "Evaluate data-sharing choices"],
+    "environment": "privacy_lab",
+    "steps": [
+      {"id": "s1", "kind": "choice", "prompt": "A flashlight app requests contacts, microphone and precise location. What is the right call?",
+       "artifact": {"app": "FlashBeam Pro (fictional)"},
+       "choices": [{"id": "allow", "label": "Allow all, it's free"}, {"id": "deny", "label": "Deny the unrelated permissions or choose another app"}, {"id": "some", "label": "Allow microphone only"}], "answer": "deny",
+       "explanation": "A flashlight needs none of these. Data minimisation: permissions should match the stated purpose."},
+      {"id": "s2", "kind": "choice", "prompt": "Which permission is justified for a navigation app?", "artifact": {},
+       "choices": [{"id": "loc", "label": "Precise location"}, {"id": "sms", "label": "Read SMS messages"}, {"id": "cont", "label": "Read contacts"}], "answer": "loc",
+       "explanation": "Turn-by-turn navigation requires location. SMS and contacts are unrelated."},
+      {"id": "s3", "kind": "choice", "prompt": "A notes app says it 'may share data with partners to improve services'. What should you do?", "artifact": {},
+       "choices": [{"id": "ignore", "label": "Ignore it, terms are always like that"}, {"id": "limit", "label": "Check the sharing setting, opt out where possible and avoid storing sensitive notes"}, {"id": "all", "label": "Upload more notes to get value"}], "answer": "limit",
+       "explanation": "Vague sharing language is a signal to limit the data you give and use opt-outs."},
+      {"id": "s4", "kind": "choice", "prompt": "Which setting best reduces tracking exposure?", "artifact": {},
+       "choices": [{"id": "a", "label": "Allow all cookies"}, {"id": "b", "label": "Block third-party cookies and review app permissions regularly"}, {"id": "c", "label": "Disable the screen lock"}], "answer": "b",
+       "explanation": "Blocking third-party trackers and periodic permission reviews are cheap, effective privacy habits."}
+    ]
+  }
+]

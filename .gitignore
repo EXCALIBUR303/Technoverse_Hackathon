@@ -1,0 +1,12 @@
+node_modules/
+.next/
+__pycache__/
+*.pyc
+.venv/
+.env
+.env.local
+*.db
+.pytest_cache/
+frontend/.next/
+frontend/node_modules/
+test-results/
