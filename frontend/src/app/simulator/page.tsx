@@ -1,10 +1,11 @@
 "use client";
 import { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
+import dynamic from "next/dynamic";
 import { ArrowRight, RotateCcw, Check } from "lucide-react";
 import { post, useApi, type Devices, type Nova, type Simulation } from "@/lib/api";
-import { Badge, Button, ErrorBox, Loading, PageHeader, ScoreRing, SimulatedBanner, riskTone } from "@/components/ui/primitives";
-import { NetworkMap } from "@/components/features/NetworkMap";
+import { Badge, Button, ErrorBox, Loading, PageHeader, SimulatedBanner, riskTone } from "@/components/ui/primitives";
+const AssetStage = dynamic(() => import("@/components/3d/AssetStage"), { ssr: false, loading: () => <div className="grid h-full place-items-center text-sm text-white/60" role="status">Loading 3D network…</div> });
 import { NovaPanel } from "@/components/features/NovaPanel";
 
 type Rules = { settings: Record<string, { label: string; weight: number; secure_value: boolean; why: string }> };
@@ -43,6 +44,8 @@ function Simulator() {
   if (!devs.data || !device || !rules.data) return <Loading what="simulator" />;
   const rs = rules.data.settings;
   const dirty = Object.keys(proposed).length > 0;
+  // While changes are proposed, the selected device's halo and score preview them.
+  const preview = devs.data.devices.map((d) => (d.device_id !== deviceId || !dirty || !sim ? d : { ...d, score: sim.device.after.score, status: sim.device.after.risk.id === "low" ? "healthy" as const : sim.device.after.risk.id === "moderate" ? "warning" as const : "critical" as const }));
   const toggle = (k: string) => setProposed((p) => { const n = { ...p }; const cur = k in n ? n[k] : device.config[k]; const next = !cur; if (next === device.config[k]) delete n[k]; else n[k] = next; return n; });
 
   const apply = async () => { const r = await post<Devices>("/simulate/apply", { device_id: deviceId, config: proposed }); devs.setData(r); setProposed({}); setMsg("Applied to the simulation. The network map and overview now use this configuration."); };
@@ -54,8 +57,8 @@ function Simulator() {
       <div className="mb-5 flex flex-wrap gap-2" role="tablist" aria-label="Device">
         {devs.data.devices.map((d) => <button key={d.device_id} role="tab" aria-selected={d.device_id === deviceId} onClick={() => { setDeviceId(d.device_id); setProposed({}); setMsg(""); }} className={`rounded-full border px-4 py-1.5 text-sm font-medium ${d.device_id === deviceId ? "border-ink bg-ink text-white" : "border-line bg-surface hover:bg-surface2"}`}>{d.name}</button>)}
       </div>
-      <div className="grid gap-6 xl:grid-cols-[340px_1fr_340px]">
-        <section className="card p-5" aria-label="Configuration">
+      <div className="grid gap-6 lg:grid-cols-[320px_1fr] 2xl:grid-cols-[320px_1fr_340px]">
+        <section className="card self-start p-5" aria-label="Configuration">
           <h2 className="font-semibold">{device.name} configuration</h2>
           <ul className="mt-4 grid gap-3">
             {Object.keys(device.config).map((k) => {
@@ -80,25 +83,25 @@ function Simulator() {
           {msg && <p role="status" className="mt-3 text-xs text-good">{msg}</p>}
         </section>
 
-        <section className="grid gap-6" aria-label="Comparison">
-          <div className="card p-6">
-            <div className="flex flex-wrap items-center justify-center gap-6 md:gap-10">
-              <div className="text-center"><p className="eyebrow mb-2">Before · {device.name}</p><ScoreRing score={sim?.device.before.score ?? device.score} /></div>
-              <div className="text-center">
-                <ArrowRight className="mx-auto h-6 w-6 text-ink3" />
-                <p className={`tabular mt-1 text-3xl font-semibold ${!sim || sim.device.delta === 0 ? "text-ink3" : sim.device.delta > 0 ? "text-good" : "text-bad"}`} aria-live="polite">{sim ? `${sim.device.delta > 0 ? "+" : ""}${sim.device.delta}` : "…"}</p>
-                <p className="text-xs text-ink3">device score change</p>
+        <section className="grid min-w-0 content-start gap-4" aria-label="Comparison">
+          <div className="stage">
+            <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-3 p-5 text-center">
+              <div><p className="eyebrow !text-white/50">Before</p><p className="display tabular text-5xl md:text-7xl">{sim ? Math.round(sim.device.before.score) : Math.round(device.score)}</p><p className="mt-1 text-xs text-white/60">{sim?.device.before.risk.label ?? device.risk.label} risk</p></div>
+              <div>
+                <p className={`tabular rounded-full px-4 py-1.5 font-display text-2xl font-bold ${!sim || sim.device.delta === 0 ? "bg-white/10 text-white/60" : sim.device.delta > 0 ? "bg-[#1fce9d] text-night" : "bg-[#ff6b70] text-night"}`} aria-live="polite">{sim ? `${sim.device.delta > 0 ? "+" : ""}${sim.device.delta}` : "…"}</p>
+                <ArrowRight className="mx-auto mt-2 h-5 w-5 text-white/40" />
               </div>
-              <div className="text-center"><p className="eyebrow mb-2">After (proposed)</p><ScoreRing score={sim?.device.after.score ?? device.score} /></div>
+              <div><p className="eyebrow !text-white/50">After (proposed)</p><p className="display tabular text-5xl md:text-7xl">{sim ? Math.round(sim.device.after.score) : Math.round(device.score)}</p><p className="mt-1 text-xs text-white/60">{sim?.device.after.risk.label ?? device.risk.label} risk</p></div>
             </div>
-            {sim && (
-              <div className="mt-6 grid gap-3 sm:grid-cols-3">
-                <div className="rounded-2xl bg-surface2 p-3"><p className="text-xs text-ink3">Overall network score</p><p className="tabular text-xl font-semibold">{sim.overall.before} → {sim.overall.after} <span className={sim.overall.delta >= 0 ? "text-good" : "text-bad"}>({sim.overall.delta > 0 ? "+" : ""}{sim.overall.delta})</span></p></div>
-                <div className="rounded-2xl bg-surface2 p-3"><p className="text-xs text-ink3">Device risk level</p><p className="mt-1 flex flex-wrap items-center gap-1"><Badge tone={riskTone(sim.device.before.risk.id)}>{sim.device.before.risk.label}</Badge>→<Badge tone={riskTone(sim.device.after.risk.id)}>{sim.device.after.risk.label}</Badge></p></div>
-                <div className="rounded-2xl bg-surface2 p-3"><p className="text-xs text-ink3">Affected components</p><p className="text-sm font-medium">{sim.affected_devices.length} ({sim.affected_devices.map((id) => devs.data!.devices.find((d) => d.device_id === id)?.name.split(" ")[0]).join(", ")})</p></div>
-              </div>
-            )}
+            <div className="h-[440px]"><AssetStage devices={preview} edges={devs.data.edges} selected={deviceId} onSelect={(id) => { setDeviceId(id); setProposed({}); }} /></div>
           </div>
+          {sim && (
+            <dl className="grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-3">
+              <div className="bg-surface p-3"><dt className="text-xs text-ink3">Overall network score</dt><dd className="tabular font-display text-xl font-semibold">{sim.overall.before} → {sim.overall.after} <span className={sim.overall.delta >= 0 ? "text-good" : "text-bad"}>({sim.overall.delta > 0 ? "+" : ""}{sim.overall.delta})</span></dd></div>
+              <div className="bg-surface p-3"><dt className="text-xs text-ink3">{device.name} risk level</dt><dd className="mt-1 flex flex-wrap items-center gap-1"><Badge tone={riskTone(sim.device.before.risk.id)}>{sim.device.before.risk.label}</Badge>→<Badge tone={riskTone(sim.device.after.risk.id)}>{sim.device.after.risk.label}</Badge></dd></div>
+              <div className="bg-surface p-3"><dt className="text-xs text-ink3">Affected components ({sim.affected_devices.length})</dt><dd className="text-sm font-medium">{sim.affected_devices.map((id) => devs.data!.devices.find((d) => d.device_id === id)?.name).join(", ")}</dd></div>
+            </dl>
+          )}
           <div className="card overflow-x-auto p-5">
             <h2 className="mb-3 font-semibold">Secure vs insecure comparison</h2>
             <table className="w-full text-left text-sm"><thead className="text-xs text-ink3"><tr><th className="py-1">Setting</th><th>Current</th><th>Proposed</th><th className="text-right">Penalty now → proposed</th></tr></thead>
@@ -106,10 +109,9 @@ function Simulator() {
                 <tr key={a.key} className="border-t border-line"><td className="py-2 font-medium">{a.label}</td><td>{b.value ? "ON" : "OFF"} <Badge tone={b.secure ? "good" : "bad"}>{b.secure ? "secure" : "insecure"}</Badge></td><td>{a.value ? "ON" : "OFF"} <Badge tone={a.secure ? "good" : "bad"}>{a.secure ? "secure" : "insecure"}</Badge></td><td className="tabular text-right">{b.penalty} → {a.penalty}</td></tr>); })}</tbody></table>
             {sim && sim.changes.length > 0 && <p className="mt-3 text-sm text-ink2">Changes: {sim.changes.map((c) => `${c.label} ${c.from ? "TRUE" : "FALSE"} → ${c.to ? "TRUE" : "FALSE"}`).join("; ")}</p>}
           </div>
-          <div className="card p-3"><NetworkMap compact devices={devs.data.devices} edges={devs.data.edges} selected={deviceId} highlight={sim?.affected_devices ?? []} onSelect={(id) => { setDeviceId(id); setProposed({}); }} /></div>
         </section>
 
-        <aside className="grid content-start gap-4"><NovaPanel nova={nova} title="NOVA explains this scenario" /></aside>
+        <aside className="grid content-start gap-4 lg:col-start-2 2xl:col-start-auto"><NovaPanel nova={nova} title="NOVA explains this scenario" /></aside>
       </div>
       <SimulatedBanner>{sim?.disclaimer} Scores use the weights in <code>shared/scoring-rules.json</code>.</SimulatedBanner>
     </>

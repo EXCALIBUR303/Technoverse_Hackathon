@@ -3,9 +3,11 @@ import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { useState } from "react";
 import { post, useApi, type Mission, type Progress } from "@/lib/api";
-import { Badge, Button, ErrorBox, Loading, SimulatedBanner } from "@/components/ui/primitives";
-import { useManifest } from "@/components/3d/useManifest";
-import { THEMES } from "@/lib/themes";
+import { Button, ErrorBox, Loading, SimulatedBanner } from "@/components/ui/primitives";
+import { MISSION_ASSETS, THEMES } from "@/lib/themes";
+import dynamic from "next/dynamic";
+
+const AssetViewer = dynamic(() => import("@/components/3d/AssetViewer"), { ssr: false, loading: () => <div className="h-44" /> });
 
 type Fb = { correct: boolean; correct_choice: string; explanation: string };
 const s = (v: unknown) => (typeof v === "string" ? v : "");
@@ -14,7 +16,6 @@ export default function MissionRun() {
   const { id } = useParams<{ id: string }>();
   const router = useRouter();
   const { data: m, error, reload } = useApi<Mission>(`/missions/${id}`);
-  const assets = useManifest();
   const [override, setI] = useState<number | null>(null);
   const [choice, setChoice] = useState<string | null>(null);
   const [fb, setFb] = useState<Fb | null>(null);
@@ -28,16 +29,19 @@ export default function MissionRun() {
   const restart = async () => { await post(`/missions/${id}/reset`); setI(0); setChoice(null); setFb(null); reload(); };
   const art = step?.artifact ?? {};
   const lines = Array.isArray(art.lines) ? (art.lines as string[]) : [];
-  const my = (assets ?? []).filter((a) => a.used_by.includes(id));
   return (
     <>
-      <div className={`mb-6 rounded-[28px] bg-gradient-to-br p-7 ${THEMES[id]}`}>
-        <Link href="/missions" className="text-sm opacity-70 hover:underline">← All missions</Link>
-        <div className="mt-3 flex flex-wrap items-end justify-between gap-3"><h1 className="text-3xl font-semibold md:text-4xl">{m.title}</h1><Badge tone="neutral">{m.difficulty} · {m.category}</Badge></div>
-        <div className="mt-3 flex flex-wrap gap-1.5">{my.map((a) => <span key={a.id} className="rounded-full bg-white/40 px-2.5 py-0.5 text-[11px]">{a.name} · {a.status === "ready" ? "3D ready" : "3D asset pending"}</span>)}</div>
+      <div className={`mb-6 grid items-center gap-4 overflow-hidden rounded-[28px] p-6 md:grid-cols-[1fr_1.1fr] md:p-8 ${THEMES[id]}`}>
+        <div>
+          <Link href="/missions" className="text-sm font-medium opacity-70 hover:underline">← All missions</Link>
+          <h1 className="display mt-4 text-4xl md:text-6xl">{m.title}</h1>
+          <p className="mt-3 text-sm font-medium">{m.difficulty} · {m.category}</p>
+          <p className="mt-2 max-w-md opacity-80">{m.tagline}</p>
+        </div>
+        <AssetViewer ids={(MISSION_ASSETS[id] ?? []).slice(0, 1)} size={2} className="h-44 w-full" />
       </div>
       {done ? (
-        <div className="card grid gap-4 p-8 text-center"><h2 className="text-2xl font-semibold">Mission complete</h2><div className="flex justify-center gap-3"><Link href={`/missions/${id}/results`} className="rounded-full bg-brand px-6 py-2.5 text-white">View results</Link><Button variant="ghost" onClick={restart}>Retry</Button></div></div>
+        <div className="card grid gap-4 p-8 text-center"><h2 className="text-2xl font-semibold">Mission complete</h2><div className="flex justify-center gap-3"><Link href={`/missions/${id}/results`} className="rounded-full bg-brand px-6 py-2.5 font-semibold text-ink">View results</Link><Button variant="ghost" onClick={restart}>Retry</Button></div></div>
       ) : (
         <div className="card mx-auto max-w-3xl p-7">
           <div className="mb-4 flex items-center justify-between text-sm text-ink3"><span>Task {i + 1} of {m.step_count}</span><div className="h-1.5 w-40 rounded-full bg-surface2"><div className="h-1.5 rounded-full bg-brand" style={{ width: `${((i + (fb ? 1 : 0)) / m.step_count) * 100}%` }} /></div></div>

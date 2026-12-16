@@ -14,10 +14,10 @@ export const riskTone = (id: string) => (id === "low" ? "good" : id === "moderat
 
 export function PageHeader({ eyebrow, title, children, right }: { eyebrow?: string; title: string; children?: ReactNode; right?: ReactNode }) {
   return (
-    <header className="mb-6 flex flex-wrap items-end justify-between gap-4">
+    <header className="mb-8 flex flex-wrap items-end justify-between gap-4 pt-2">
       <div className="max-w-2xl">
         {eyebrow && <p className="eyebrow mb-2">{eyebrow}</p>}
-        <h1 className="text-3xl font-semibold tracking-tight md:text-4xl">{title}</h1>
+        <h1 className="display text-4xl md:text-5xl">{title}</h1>
         {children && <p className="mt-2 text-ink2">{children}</p>}
       </div>
       {right}
@@ -27,10 +27,10 @@ export function PageHeader({ eyebrow, title, children, right }: { eyebrow?: stri
 
 export function Button({ children, variant = "primary", ...p }: React.ButtonHTMLAttributes<HTMLButtonElement> & { variant?: "primary" | "ghost" | "dark" | "violet" }) {
   const v = {
-    primary: "bg-brand text-white hover:brightness-95", ghost: "bg-surface border border-line text-ink hover:bg-surface2",
+    primary: "bg-brand text-ink hover:brightness-95", ghost: "bg-surface border border-line text-ink hover:bg-surface2",
     dark: "bg-ink text-white hover:bg-night2", violet: "bg-violet text-white hover:brightness-95",
   }[variant];
-  return <button {...p} data-motion className={`inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium disabled:cursor-not-allowed disabled:opacity-50 ${v} ${p.className ?? ""}`}>{children}</button>;
+  return <button {...p} data-motion className={`inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium disabled:cursor-not-allowed disabled:border-line disabled:bg-surface2 disabled:text-ink3 ${v} ${p.className ?? ""}`}>{children}</button>;
 }
 
 export function ScoreRing({ score, size = 132, label = "Security score" }: { score: number; size?: number; label?: string }) {

@@ -3,10 +3,10 @@
 **Rule:** all model geometry comes from Tripo Studio. No Three.js primitives, procedural meshes, stock GLBs or other generators.
 
 ## Status
-Not started. The cloud session that scaffolded this repo had **no Tripo MCP tools**, and its network blocked
-`msapi.tripo3d.ai` until the environment was updated. The endpoint then answered `401 authorization_required`
-(OAuth), i.e. it needs a human browser sign-in that cannot be done from a headless cloud container.
-Nothing was generated; no placeholder models were created.
+20 of 22 assets generated on 2026-12-16 (Tripo HD v3.1 text-to-model, textured, GLB export with 1024 px textures).
+Task ids are in `scripts/tripo_tasks.json`; `scripts/sync_manifest.py` marks downloaded GLBs `ready` in the manifest
+and regenerates the inventory. Skipped on purpose: `infra-module`, `network-cable`. No rigging or animation.
+The GLBs use meshopt compression and quantization, which drei's `useGLTF` decodes.
 
 ## One-time setup (you)
 1. The skill is already in `.claude/skills/tripo-studio-mcp/` (from `Tripo-Developer/Tripo-Studio-MCP`, v0.1.15, markdown only).

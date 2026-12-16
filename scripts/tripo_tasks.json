@@ -1,0 +1,22 @@
+{
+  "network-core": "01a27dc7-fe2e-75b0-b5f9-7a049ebaee16",
+  "server-rack": "01a27dc9-0252-75e5-8086-6eda178eeaf2",
+  "gateway-router": "01a27dc9-0676-7bd1-8ed2-9e7d29dac3cc",
+  "firewall": "01a27dc9-0aec-77bb-a626-8ac334d9f1f8",
+  "workstation": "01a27dc9-0ea2-750a-9ddd-6ad9805036c9",
+  "cloud-infra": "01a27dc9-1287-74d5-a1f1-b048c6a2fdfc",
+  "data-vault": "01a27dca-8857-78bb-9fe8-c846bf417b28",
+  "auth-gateway": "01a27dca-8d5b-79ed-9aaa-33b25e9f3102",
+  "digital-shield": "01a27dca-9189-743c-a06a-0c0e051e7ebe",
+  "nova-core": "01a27dca-96e1-7467-9606-f1086dd252da",
+  "security-lock": "01a27dcb-5336-7276-a93a-91c64d1bc1f7",
+  "identity-vault": "01a27dcb-5733-7422-a9d7-11b879533c32",
+  "phishing-mailbox": "01a27dcd-2051-797f-af37-6eb4dc3c9561",
+  "privacy-scanner": "01a27dcd-245c-7056-9beb-b8b8c518dc0c",
+  "incident-beacon": "01a27dcd-2800-7af5-925e-9c0ba310aa5a",
+  "security-checkpoint": "01a27dcd-2b9f-74c9-86ae-17597c579341",
+  "data-protection": "01a27dcd-2f9d-7854-99c2-0163e2648e1c",
+  "inspection-device": "01a27dcd-3397-7554-8623-6af851e5dd64",
+  "access-terminal": "01a27dcd-3784-7725-89d1-62980ad25904",
+  "phishing-billboard": "01a27dcd-3b3e-7037-8a74-c782956f72df"
+}

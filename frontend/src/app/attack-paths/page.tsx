@@ -16,7 +16,7 @@ export default function Paths() {
           <li key={p.id} className="card p-6"><div className="flex flex-wrap items-center justify-between gap-2"><div><p className="eyebrow">{p.id}</p><h2 className="text-xl font-semibold">{p.title}</h2></div><Badge tone={sevTone(p.severity)}>{p.severity}</Badge></div>
             <div className="my-5 flex flex-wrap items-center gap-2">{p.nodes.map((n, i) => <span key={n} className="flex items-center gap-2"><span className={`rounded-xl border px-3 py-1.5 text-xs font-medium ${i === 0 ? "border-bad/40 bg-red-50" : i === p.nodes.length - 1 ? "border-bad bg-red-100" : "border-line bg-surface2"}`}>{n.replace(/-/g, " ")}</span>{i < p.nodes.length - 1 && <ArrowRight className="h-4 w-4 text-ink3" />}</span>)}</div>
             <p className="text-sm text-ink2">{p.narrative}</p><p className="mt-1 text-xs text-ink3">{p.explanation}</p>
-            <div className="mt-4 flex flex-wrap items-center gap-3 text-sm"><span className="rounded-full bg-brandsoft px-3 py-1 font-medium text-brand">Fix first: {p.fix_first_label}</span>
+            <div className="mt-4 flex flex-wrap items-center gap-3 text-sm"><span className="rounded-full bg-brandsoft px-3 py-1 font-medium text-brand-ink">Fix first: {p.fix_first_label}</span>
               {p.affected_devices.map((d) => <Link key={d} href={`/simulator?device=${d}`} className="text-blue hover:underline">Open {d} in simulator</Link>)}</div></li>))}</ul>
       )}
       <SimulatedBanner />

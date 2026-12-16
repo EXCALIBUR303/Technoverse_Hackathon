@@ -18,7 +18,7 @@ export default function Results() {
       <PageHeader eyebrow="Mission results" title={data.title}>{data.status === "completed" ? "Mission completed." : `Not finished yet: ${data.correct}/${data.total} answered correctly so far.`}</PageHeader>
       <div className="grid gap-6 lg:grid-cols-[320px_1fr]">
         <div className="card grid justify-items-center gap-3 self-start p-6"><ScoreRing score={data.score} label="Mission score" /><p className="text-sm">{data.correct} correct · {data.total - data.correct} to review</p>
-          {data.next_mission && <Link href={`/missions/${data.next_mission}`} className="w-full rounded-full bg-brand py-2.5 text-center text-sm font-medium text-white">Recommended next mission →</Link>}
+          {data.next_mission && <Link href={`/missions/${data.next_mission}`} className="w-full rounded-full bg-brand py-2.5 text-center text-sm font-semibold text-ink">Recommended next mission →</Link>}
           <Button variant="ghost" onClick={async () => { await post(`/missions/${id}/reset`); router.push(`/missions/${id}`); }}>Retry mission</Button></div>
         <div className="grid gap-4">
           <div className="rounded-[24px] rounded-tl-[48px] bg-gradient-to-b from-[#ece6ff] to-[#dccfff] p-5"><p className="eyebrow">NOVA feedback</p><p className="mt-1 text-sm">{data.nova_feedback}</p><p className="mt-2 text-xs text-ink2">Demo-mode feedback built from your answers.</p></div>

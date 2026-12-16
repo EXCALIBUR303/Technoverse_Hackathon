@@ -12,7 +12,7 @@ export default function DriftPage() {
   return (
     <>
       <PageHeader eyebrow="Drift Detector" title="Did anything change since the baseline?" right={<Button onClick={async () => setData(await post<Drift>("/drift/baseline"))}>{data.baseline ? "Set new baseline" : "Create baseline"}</Button>}>
-        A SHA-256 digest of the canonical configuration snapshot is compared with the saved baseline. Change a setting in the <Link className="text-blue" href="/simulator">simulator</Link>, apply it, then return here.</PageHeader>
+        A SHA-256 digest of the canonical configuration snapshot is compared with the saved baseline. Change a setting in the <Link className="text-blue underline" href="/simulator">simulator</Link>, apply it, then return here.</PageHeader>
       <div className="grid gap-6 lg:grid-cols-[1fr_1.4fr]">
         <section className="card p-6"><Badge tone={!data.baseline ? "neutral" : data.drifted ? "warn" : "good"}>{!data.baseline ? "No baseline yet" : data.drifted ? "Drift detected" : "No drift"}</Badge>
           <dl className="mt-4 grid gap-3 font-mono text-xs"><div><dt className="text-ink3">Baseline digest</dt><dd className="break-all">{data.baseline?.digest ?? "—"}</dd></div><div><dt className="text-ink3">Current digest</dt><dd className="break-all">{data.current_digest}</dd></div></dl></section>

@@ -7,10 +7,10 @@ const vis = (l) => l.waitFor({ state: "visible", timeout: 10000 }).then(() => tr
 const check = (name, ok, extra = "") => { results.push({ name, ok }); console.log(`${ok ? "PASS" : "FAIL"}  ${name} ${extra}`); };
 
 (async () => {
-  const browser = await chromium.launch();
+  const browser = await chromium.launch(process.env.BROWSER_CHANNEL ? { channel: process.env.BROWSER_CHANNEL, args: ["--use-angle=metal", "--enable-gpu", "--ignore-gpu-blocklist"] } : {});
   const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
   const errors = [];
-  page.on("pageerror", (e) => errors.push("pageerror: " + e.message));
+  page.on("pageerror", (e) => errors.push(`pageerror @ ${page.url()}: ${e.message} ${(e.stack || "").split("\n").slice(1, 4).join(" ").slice(0, 300)}`));
   page.on("console", (m) => { if (m.type() === "error" && !/favicon/.test(m.text())) errors.push("console: " + m.text()); });
   page.on("response", (r) => { if (r.status() >= 500) errors.push(`HTTP ${r.status()} ${r.url()}`); });
   const shot = (n) => page.screenshot({ path: `e2e/shots/${n}.png`, fullPage: true });
@@ -54,16 +54,23 @@ const check = (name, ok, extra = "") => { results.push({ name, ok }); console.lo
 
   // Cyber world
   await page.goto(BASE + "/world");
-  await page.getByRole("button", { name: /Identity Gateway/ }).click();
+  await page.locator("canvas").waitFor();
+  check("world opens on a WebGL 3D stage", true);
+  const manifest = await (await page.request.get(BASE + "/models/manifest.json")).json();
+  const ready = manifest.assets.filter((a) => a.status === "ready");
+  const missing = [];
+  for (const a of ready) if (!(await page.request.get(`${BASE}/${a.path}`)).ok()) missing.push(a.id);
+  check("every ready Tripo GLB is served", ready.length >= 20 && missing.length === 0, `${ready.length} ready ${missing}`);
+  await page.getByRole("button", { name: /Identity Gateway/ }).first().click();
   await page.getByText("Open in Risk Simulator").waitFor();
   check("world: selecting a device opens its panel", true);
   await page.getByRole("button", { name: "Inspect Device" }).click(); check("world: inspect expands config", await vis(page.getByText(/Multi-factor authentication/).first()));
-  await page.getByRole("tab", { name: "3D stage" }).click();
-  await page.locator("canvas").waitFor();
-  check("3D stage mounts a WebGL canvas", true);
-  check("3D stage is honest about pending Tripo assets", await vis(page.getByText(/No Tripo-generated models are installed yet/)));
+  await page.getByRole("tab", { name: "Network map" }).click();
+  check("network map view is available", await vis(page.getByRole("button", { name: /Web Server Rack, / })));
+  await page.getByRole("tab", { name: "3D world" }).click(); await page.locator("canvas").waitFor();
   await page.waitForTimeout(800); await shot("world-3d");
-  await page.getByRole("button", { name: "Reset view" }).first().click(); check("3D reset/zoom controls respond", true);
+  await page.getByRole("button", { name: "Zoom in" }).click(); await page.getByRole("button", { name: "Reset camera" }).click();
+  await page.getByRole("button", { name: "Reset view" }).click(); check("3D reset/zoom controls respond", true);
 
   // Investigation
   await page.goto(BASE + "/investigation");

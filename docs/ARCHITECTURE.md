@@ -24,7 +24,7 @@ The simulator, insight card, drift, passport and reports all read the same state
 - SQLite by default so it runs anywhere; set `DATABASE_URL` for PostgreSQL.
 - Mission answers are kept server-side; the public mission payload omits answers and explanations.
 - NOVA never invents evidence: the demo provider only restates detection/scoring output, and Gemini is told to use only supplied facts.
-- 3D: R3F only **places** Tripo GLBs listed as `ready` in the manifest. No primitive geometry anywhere (verify: `grep -rE "BoxGeometry|SphereGeometry|<mesh" frontend/src` returns nothing).
+- 3D: R3F only **places** Tripo GLBs listed as `ready` in the manifest. No primitive geometry anywhere (verify: `grep -rE "BoxGeometry|SphereGeometry|<mesh" frontend/src` returns nothing; `<primitive>` only mounts the loaded GLB scenes).
 
 ## Motion integration points (deferred)
 Interactive elements carry `data-motion`; CSS transitions are centralised in `globals.css`. Add Motion Plus later by wrapping

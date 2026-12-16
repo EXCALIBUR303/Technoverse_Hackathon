@@ -46,7 +46,7 @@ class DemoProvider:
             ev = [f"{it['label']}: weight {it['weight']}, penalty {it['penalty']}" for it in s["device"]["after"]["items"] if not it["secure"]] or ["No insecure settings remain on this device."]
             return NovaAnswer(
                 what_happened=f"Modelled change on {s['device_name']}: {txt}. Device score {s['device']['before']['score']} → {s['device']['after']['score']} ({d:+}); overall {o['before']} → {o['after']} ({o['delta']:+}).",
-                why_it_matters=("Risk level moves from {} to {}.".format(o["risk_before"]["label"], o["risk_after"]["label"]) if o["risk_changed"] else f"Risk level stays {o['risk_after']['label']}."),
+                why_it_matters=("Overall network risk level moves from {} to {}.".format(o["risk_before"]["label"], o["risk_after"]["label"]) if o["risk_changed"] else f"Overall network risk level stays {o['risk_after']['label']}."),
                 evidence=ev, what_to_do=[it["fix"] for it in s["device"]["after"]["items"] if not it["secure"]][:3] or ["Keep this configuration and monitor for drift."],
                 what_to_learn="Scores come from transparent weighted rules (shared/scoring-rules.json); this is a training model, not an audit.")
         if topic == "insight":

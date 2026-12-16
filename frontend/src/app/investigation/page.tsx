@@ -2,9 +2,14 @@
 import Link from "next/link";
 import { Suspense, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
+import dynamic from "next/dynamic";
 import { api, post, useApi, type Incident, type Nova } from "@/lib/api";
 import { Badge, Button, ErrorBox, Loading, PageHeader, SimulatedBanner, sevTone } from "@/components/ui/primitives";
 import { NovaPanel } from "@/components/features/NovaPanel";
+
+const AssetViewer = dynamic(() => import("@/components/3d/AssetViewer"), { ssr: false, loading: () => <div className="stage mt-4 h-48 !rounded-2xl" /> });
+/** Tripo model for each synthetic device. */
+const DEVICE_ASSET: Record<string, string> = { core: "network-core", firewall: "firewall", "app-gateway": "gateway-router", "identity-gateway": "auth-gateway", "web-server": "server-rack", "data-vault": "data-vault", workstation: "workstation", "cloud-storage": "cloud-infra" };
 
 const ACTIONS = [["mark_reviewed", "Mark as reviewed"], ["account_protection", "Simulate account protection"], ["isolate_device", "Simulate isolating device"]] as const;
 
@@ -43,13 +48,14 @@ function Lab() {
           ))}
         </nav>
         {inc && (
-          <div className="grid gap-6 xl:grid-cols-[1fr_380px]">
+          <div className="grid grid-cols-1 items-start gap-6 xl:grid-cols-[minmax(0,1fr)_380px]">
             <div className="grid gap-6">
               <section className="card p-6">
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div><p className="eyebrow">{inc.id}</p><h2 className="text-2xl font-semibold">{inc.event_type}</h2></div>
                   <div className="flex gap-2"><Badge tone={sevTone(inc.severity)}>{inc.severity}</Badge><Badge tone={inc.status === "open" ? "warn" : "good"}>{inc.status}</Badge></div>
                 </div>
+                <AssetViewer ids={[DEVICE_ASSET[inc.affected_system] ?? "inspection-device"]} className="stage mt-4 h-48 !rounded-2xl" />
                 <p className="mt-3 text-ink2">{inc.detection_reason}</p>
                 <div className="mt-4 grid gap-3 text-sm sm:grid-cols-3">
                   <div className="rounded-xl bg-surface2 p-3"><div className="text-xs text-ink3">Affected infrastructure</div><Link className="font-medium text-blue" href={`/world?device=${inc.affected_system}`}>{inc.affected_system}</Link></div>
@@ -70,10 +76,10 @@ function Lab() {
                   {inc.evidence.map((e) => <li key={e.event_id} className="relative text-sm"><span className="absolute -left-[26px] top-1.5 h-2.5 w-2.5 rounded-full bg-blue" /><span className="tabular text-xs text-ink3">{e.timestamp}</span><br />{e.detail}</li>)}
                 </ol>
               </section>
-              <section className="card overflow-x-auto p-6">
+              <section className="card overflow-x-auto p-6" tabIndex={0} aria-label="Evidence table">
                 <h3 className="mb-3 font-semibold">Evidence · synthetic security logs</h3>
-                <table className="w-full min-w-[560px] text-left font-mono text-xs"><thead className="text-ink3"><tr><th>ID</th><th>Time</th><th>Type</th><th>User</th><th>Source</th><th>Detail</th></tr></thead>
-                  <tbody>{inc.evidence.map((e) => <tr key={e.event_id} className="border-t border-line"><td className="py-1.5">{e.event_id}</td><td>{e.timestamp}</td><td>{e.event_type}</td><td>{e.user}</td><td>{e.source_ip}</td><td className="font-sans">{e.detail}</td></tr>)}</tbody></table>
+                <table className="w-full min-w-[480px] text-left font-mono text-xs [&_td]:py-2 [&_td]:pr-3 [&_td]:align-top [&_th]:pr-3"><thead className="text-ink3"><tr><th>ID</th><th>Time</th><th>Detail</th><th>User · source</th></tr></thead>
+                  <tbody>{inc.evidence.map((e) => <tr key={e.event_id} className="border-t border-line"><td className="whitespace-nowrap">{e.event_id}</td><td className="whitespace-nowrap">{e.timestamp}</td><td><span className="font-sans">{e.detail}</span><span className="block text-ink3">{e.event_type}</span></td><td>{e.user}<span className="block text-ink3">{e.source_ip}</span></td></tr>)}</tbody></table>
               </section>
               {report && <section className="card p-6"><div className="mb-2 flex justify-between"><h3 className="font-semibold">Investigation report</h3>
                 <a className="text-sm text-blue" download={`${inc.id}.md`} href={`data:text/markdown;charset=utf-8,${encodeURIComponent(report)}`}>Download .md</a></div><pre className="max-h-96 overflow-auto whitespace-pre-wrap rounded-xl bg-surface2 p-4 text-xs">{report}</pre></section>}
