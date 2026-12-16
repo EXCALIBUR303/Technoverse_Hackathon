@@ -1,0 +1,549 @@
+{
+  "generator": "Tripo Studio MCP (manual/Antigravity step)",
+  "assets": [
+    {
+      "id": "network-core",
+      "name": "Central network core",
+      "group": "core",
+      "prompt": "a glowing central network core hub, hexagonal crystalline processor sphere on a pedestal with data ring, clean stylized-realistic cybersecurity product design, soft white and graphite body, electric blue accent lights, PBR materials, single object, centered, neutral pose",
+      "used_by": [
+        "world",
+        "overview"
+      ],
+      "target_budget": "~25k tris, 1k textures",
+      "rig_animate": false,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "scale": 1.2,
+      "path": "models/core/network-core.glb",
+      "status": "pending",
+      "tripo_task_id": null,
+      "polycount": null,
+      "texture_info": null,
+      "optimized": false,
+      "source": "Tripo Studio (pending)"
+    },
+    {
+      "id": "server-rack",
+      "name": "Enterprise server rack",
+      "group": "infrastructure",
+      "prompt": "an enterprise server rack with blinking drive bays and cable management, clean stylized-realistic cybersecurity product design, soft white and graphite body, electric blue accent lights, PBR materials, single object, centered, neutral pose",
+      "used_by": [
+        "world",
+        "network-control"
+      ],
+      "target_budget": "~25k tris, 1k textures",
+      "rig_animate": false,
+      "position": [
+        -2,
+        0,
+        -1.5
+      ],
+      "scale": 1.0,
+      "path": "models/infrastructure/server-rack.glb",
+      "status": "pending",
+      "tripo_task_id": null,
+      "polycount": null,
+      "texture_info": null,
+      "optimized": false,
+      "source": "Tripo Studio (pending)"
+    },
+    {
+      "id": "gateway-router",
+      "name": "Network gateway / router",
+      "group": "infrastructure",
+      "prompt": "a modern enterprise network gateway router with antenna and port array, clean stylized-realistic cybersecurity product design, soft white and graphite body, electric blue accent lights, PBR materials, single object, centered, neutral pose",
+      "used_by": [
+        "world",
+        "simulator"
+      ],
+      "target_budget": "~25k tris, 1k textures",
+      "rig_animate": false,
+      "position": [
+        -1.5,
+        0,
+        1.5
+      ],
+      "scale": 1.0,
+      "path": "models/infrastructure/gateway-router.glb",
+      "status": "pending",
+      "tripo_task_id": null,
+      "polycount": null,
+      "texture_info": null,
+      "optimized": false,
+      "source": "Tripo Studio (pending)"
+    },
+    {
+      "id": "firewall",
+      "name": "Firewall appliance",
+      "group": "infrastructure",
+      "prompt": "a rack-mount firewall appliance with a shield emblem and status LEDs, clean stylized-realistic cybersecurity product design, soft white and graphite body, electric blue accent lights, PBR materials, single object, centered, neutral pose",
+      "used_by": [
+        "world",
+        "network-control"
+      ],
+      "target_budget": "~25k tris, 1k textures",
+      "rig_animate": false,
+      "position": [
+        -3,
+        0,
+        0
+      ],
+      "scale": 1.0,
+      "path": "models/infrastructure/firewall.glb",
+      "status": "pending",
+      "tripo_task_id": null,
+      "polycount": null,
+      "texture_info": null,
+      "optimized": false,
+      "source": "Tripo Studio (pending)"
+    },
+    {
+      "id": "workstation",
+      "name": "Workstation terminal",
+      "group": "infrastructure",
+      "prompt": "an analyst workstation with a monitor, keyboard and compact tower, clean stylized-realistic cybersecurity product design, soft white and graphite body, electric blue accent lights, PBR materials, single object, centered, neutral pose",
+      "used_by": [
+        "world",
+        "identity-vault"
+      ],
+      "target_budget": "~25k tris, 1k textures",
+      "rig_animate": false,
+      "position": [
+        3,
+        0,
+        0
+      ],
+      "scale": 1.0,
+      "path": "models/infrastructure/workstation.glb",
+      "status": "pending",
+      "tripo_task_id": null,
+      "polycount": null,
+      "texture_info": null,
+      "optimized": false,
+      "source": "Tripo Studio (pending)"
+    },
+    {
+      "id": "cloud-infra",
+      "name": "Cloud infrastructure",
+      "group": "infrastructure",
+      "prompt": "a stylized cloud infrastructure node: floating cloud-shaped server cluster on a base, clean stylized-realistic cybersecurity product design, soft white and graphite body, electric blue accent lights, PBR materials, single object, centered, neutral pose",
+      "used_by": [
+        "world"
+      ],
+      "target_budget": "~25k tris, 1k textures",
+      "rig_animate": false,
+      "position": [
+        0,
+        0,
+        3
+      ],
+      "scale": 1.0,
+      "path": "models/infrastructure/cloud-infra.glb",
+      "status": "pending",
+      "tripo_task_id": null,
+      "polycount": null,
+      "texture_info": null,
+      "optimized": false,
+      "source": "Tripo Studio (pending)"
+    },
+    {
+      "id": "data-vault",
+      "name": "Data-storage vault",
+      "group": "infrastructure",
+      "prompt": "a secure data storage vault with a heavy round door and digital lock, clean stylized-realistic cybersecurity product design, soft white and graphite body, electric blue accent lights, PBR materials, single object, centered, neutral pose",
+      "used_by": [
+        "world",
+        "privacy-lab"
+      ],
+      "target_budget": "~25k tris, 1k textures",
+      "rig_animate": false,
+      "position": [
+        2,
+        0,
+        -1.5
+      ],
+      "scale": 1.0,
+      "path": "models/infrastructure/data-vault.glb",
+      "status": "pending",
+      "tripo_task_id": null,
+      "polycount": null,
+      "texture_info": null,
+      "optimized": false,
+      "source": "Tripo Studio (pending)"
+    },
+    {
+      "id": "security-checkpoint",
+      "name": "Security checkpoint",
+      "group": "infrastructure",
+      "prompt": "a security checkpoint gate with scanner arch and barrier arm, clean stylized-realistic cybersecurity product design, soft white and graphite body, electric blue accent lights, PBR materials, single object, centered, neutral pose",
+      "used_by": [
+        "world",
+        "network-control"
+      ],
+      "target_budget": "~25k tris, 1k textures",
+      "rig_animate": false,
+      "position": [
+        -3.5,
+        0,
+        2.5
+      ],
+      "scale": 1.0,
+      "path": "models/infrastructure/security-checkpoint.glb",
+      "status": "pending",
+      "tripo_task_id": null,
+      "polycount": null,
+      "texture_info": null,
+      "optimized": false,
+      "source": "Tripo Studio (pending)"
+    },
+    {
+      "id": "infra-module",
+      "name": "Connected infrastructure module",
+      "group": "infrastructure",
+      "prompt": "a small modular connector block with cable ports used to link infrastructure, clean stylized-realistic cybersecurity product design, soft white and graphite body, electric blue accent lights, PBR materials, single object, centered, neutral pose",
+      "used_by": [
+        "world"
+      ],
+      "target_budget": "~8k tris, 512 textures",
+      "rig_animate": false,
+      "position": [
+        1.5,
+        0,
+        2.5
+      ],
+      "scale": 0.6,
+      "path": "models/infrastructure/infra-module.glb",
+      "status": "pending",
+      "tripo_task_id": null,
+      "polycount": null,
+      "texture_info": null,
+      "optimized": false,
+      "source": "Tripo Studio (pending)"
+    },
+    {
+      "id": "digital-shield",
+      "name": "Digital shield",
+      "group": "security",
+      "prompt": "a floating digital security shield with a hexagon pattern and soft blue glow, clean stylized-realistic cybersecurity product design, soft white and graphite body, electric blue accent lights, PBR materials, single object, centered, neutral pose",
+      "used_by": [
+        "overview",
+        "insight-card",
+        "world"
+      ],
+      "target_budget": "~25k tris, 1k textures",
+      "rig_animate": false,
+      "position": [
+        0,
+        1.8,
+        0
+      ],
+      "scale": 1.0,
+      "path": "models/security/digital-shield.glb",
+      "status": "pending",
+      "tripo_task_id": null,
+      "polycount": null,
+      "texture_info": null,
+      "optimized": false,
+      "source": "Tripo Studio (pending)"
+    },
+    {
+      "id": "security-lock",
+      "name": "Security lock",
+      "group": "security",
+      "prompt": "a large polished padlock with circuit-pattern engraving, clean stylized-realistic cybersecurity product design, soft white and graphite body, electric blue accent lights, PBR materials, single object, centered, neutral pose",
+      "used_by": [
+        "identity-vault",
+        "simulator"
+      ],
+      "target_budget": "~25k tris, 1k textures",
+      "rig_animate": false,
+      "position": [
+        2.5,
+        0,
+        2
+      ],
+      "scale": 1.0,
+      "path": "models/security/security-lock.glb",
+      "status": "pending",
+      "tripo_task_id": null,
+      "polycount": null,
+      "texture_info": null,
+      "optimized": false,
+      "source": "Tripo Studio (pending)"
+    },
+    {
+      "id": "auth-gateway",
+      "name": "Authentication gateway",
+      "group": "security",
+      "prompt": "an authentication gateway turnstile with fingerprint panel and glowing gate, clean stylized-realistic cybersecurity product design, soft white and graphite body, electric blue accent lights, PBR materials, single object, centered, neutral pose",
+      "used_by": [
+        "identity-vault",
+        "world"
+      ],
+      "target_budget": "~25k tris, 1k textures",
+      "rig_animate": false,
+      "position": [
+        3.5,
+        0,
+        -2
+      ],
+      "scale": 1.0,
+      "path": "models/security/auth-gateway.glb",
+      "status": "pending",
+      "tripo_task_id": null,
+      "polycount": null,
+      "texture_info": null,
+      "optimized": false,
+      "source": "Tripo Studio (pending)"
+    },
+    {
+      "id": "identity-vault",
+      "name": "Identity vault",
+      "group": "security",
+      "prompt": "an identity vault safe containing floating ID cards and a keyhole, clean stylized-realistic cybersecurity product design, soft white and graphite body, electric blue accent lights, PBR materials, single object, centered, neutral pose",
+      "used_by": [
+        "identity-vault"
+      ],
+      "target_budget": "~25k tris, 1k textures",
+      "rig_animate": false,
+      "position": [
+        1,
+        0,
+        -3
+      ],
+      "scale": 1.0,
+      "path": "models/security/identity-vault.glb",
+      "status": "pending",
+      "tripo_task_id": null,
+      "polycount": null,
+      "texture_info": null,
+      "optimized": false,
+      "source": "Tripo Studio (pending)"
+    },
+    {
+      "id": "data-protection",
+      "name": "Data protection infrastructure",
+      "group": "security",
+      "prompt": "a data protection unit: storage cylinder wrapped by a shield ring and encryption key, clean stylized-realistic cybersecurity product design, soft white and graphite body, electric blue accent lights, PBR materials, single object, centered, neutral pose",
+      "used_by": [
+        "privacy-lab"
+      ],
+      "target_budget": "~25k tris, 1k textures",
+      "rig_animate": false,
+      "position": [
+        -2,
+        0,
+        3
+      ],
+      "scale": 1.0,
+      "path": "models/security/data-protection.glb",
+      "status": "pending",
+      "tripo_task_id": null,
+      "polycount": null,
+      "texture_info": null,
+      "optimized": false,
+      "source": "Tripo Studio (pending)"
+    },
+    {
+      "id": "inspection-device",
+      "name": "Network inspection device",
+      "group": "security",
+      "prompt": "a handheld-sized network inspection appliance with a screen and probe ports on a stand, clean stylized-realistic cybersecurity product design, soft white and graphite body, electric blue accent lights, PBR materials, single object, centered, neutral pose",
+      "used_by": [
+        "network-control",
+        "investigation"
+      ],
+      "target_budget": "~25k tris, 1k textures",
+      "rig_animate": false,
+      "position": [
+        -1,
+        0,
+        -3
+      ],
+      "scale": 1.0,
+      "path": "models/security/inspection-device.glb",
+      "status": "pending",
+      "tripo_task_id": null,
+      "polycount": null,
+      "texture_info": null,
+      "optimized": false,
+      "source": "Tripo Studio (pending)"
+    },
+    {
+      "id": "access-terminal",
+      "name": "Access-control terminal",
+      "group": "security",
+      "prompt": "a wall-style access control terminal with keypad, card reader and small screen, clean stylized-realistic cybersecurity product design, soft white and graphite body, electric blue accent lights, PBR materials, single object, centered, neutral pose",
+      "used_by": [
+        "identity-vault",
+        "phishing-street"
+      ],
+      "target_budget": "~25k tris, 1k textures",
+      "rig_animate": false,
+      "position": [
+        2,
+        0,
+        3.5
+      ],
+      "scale": 1.0,
+      "path": "models/security/access-terminal.glb",
+      "status": "pending",
+      "tripo_task_id": null,
+      "polycount": null,
+      "texture_info": null,
+      "optimized": false,
+      "source": "Tripo Studio (pending)"
+    },
+    {
+      "id": "nova-core",
+      "name": "NOVA visual identity",
+      "group": "nova",
+      "prompt": "NOVA, a sophisticated futuristic AI analyst entity: floating faceted violet-white crystalline core with orbiting rings, NOT a cartoon robot, clean stylized-realistic cybersecurity product design, soft white and graphite body, electric blue accent lights, PBR materials, single object, centered, neutral pose",
+      "used_by": [
+        "nova",
+        "insight-card",
+        "overview"
+      ],
+      "target_budget": "~30k tris, 1k textures, rigged for idle float + ring spin",
+      "rig_animate": true,
+      "position": [
+        0,
+        1.2,
+        0
+      ],
+      "scale": 1.0,
+      "path": "models/nova/nova-core.glb",
+      "status": "pending",
+      "tripo_task_id": null,
+      "polycount": null,
+      "texture_info": null,
+      "optimized": false,
+      "source": "Tripo Studio (pending)"
+    },
+    {
+      "id": "phishing-mailbox",
+      "name": "Phishing Street: mailbox",
+      "group": "missions",
+      "prompt": "a street-side mailbox with a hook and fish-lure silhouette, stylized city props, clean stylized-realistic cybersecurity product design, soft white and graphite body, electric blue accent lights, PBR materials, single object, centered, neutral pose",
+      "used_by": [
+        "phishing-street"
+      ],
+      "target_budget": "~12k tris, 512 textures",
+      "rig_animate": false,
+      "position": [
+        -1,
+        0,
+        0
+      ],
+      "scale": 1.0,
+      "path": "models/missions/phishing-mailbox.glb",
+      "status": "pending",
+      "tripo_task_id": null,
+      "polycount": null,
+      "texture_info": null,
+      "optimized": false,
+      "source": "Tripo Studio (pending)"
+    },
+    {
+      "id": "phishing-billboard",
+      "name": "Phishing Street: billboard",
+      "group": "missions",
+      "prompt": "a street billboard showing a fake login page, stylized, clean stylized-realistic cybersecurity product design, soft white and graphite body, electric blue accent lights, PBR materials, single object, centered, neutral pose",
+      "used_by": [
+        "phishing-street"
+      ],
+      "target_budget": "~12k tris, 512 textures",
+      "rig_animate": false,
+      "position": [
+        1,
+        0,
+        0
+      ],
+      "scale": 1.0,
+      "path": "models/missions/phishing-billboard.glb",
+      "status": "pending",
+      "tripo_task_id": null,
+      "polycount": null,
+      "texture_info": null,
+      "optimized": false,
+      "source": "Tripo Studio (pending)"
+    },
+    {
+      "id": "privacy-scanner",
+      "name": "Privacy Lab: permission scanner",
+      "group": "missions",
+      "prompt": "a lab permission scanner pedestal with hologram frame displaying an app icon, clean stylized-realistic cybersecurity product design, soft white and graphite body, electric blue accent lights, PBR materials, single object, centered, neutral pose",
+      "used_by": [
+        "privacy-lab"
+      ],
+      "target_budget": "~15k tris, 512 textures",
+      "rig_animate": false,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "scale": 1.0,
+      "path": "models/missions/privacy-scanner.glb",
+      "status": "pending",
+      "tripo_task_id": null,
+      "polycount": null,
+      "texture_info": null,
+      "optimized": false,
+      "source": "Tripo Studio (pending)"
+    },
+    {
+      "id": "incident-beacon",
+      "name": "Network Control: alert beacon",
+      "group": "missions",
+      "prompt": "an industrial alert beacon light on a control desk, red and amber lens, clean stylized-realistic cybersecurity product design, soft white and graphite body, electric blue accent lights, PBR materials, single object, centered, neutral pose",
+      "used_by": [
+        "network-control",
+        "world"
+      ],
+      "target_budget": "~8k tris, 512 textures",
+      "rig_animate": false,
+      "position": [
+        -2,
+        0,
+        1
+      ],
+      "scale": 1.0,
+      "path": "models/missions/incident-beacon.glb",
+      "status": "pending",
+      "tripo_task_id": null,
+      "polycount": null,
+      "texture_info": null,
+      "optimized": false,
+      "source": "Tripo Studio (pending)"
+    },
+    {
+      "id": "network-cable",
+      "name": "Network cable run",
+      "group": "infrastructure",
+      "prompt": "a coiled ethernet cable with connectors, reusable for linking devices, clean stylized-realistic cybersecurity product design, soft white and graphite body, electric blue accent lights, PBR materials, single object, centered, neutral pose",
+      "used_by": [
+        "world"
+      ],
+      "target_budget": "~5k tris, 512 textures",
+      "rig_animate": false,
+      "position": [
+        1,
+        0,
+        1
+      ],
+      "scale": 0.5,
+      "path": "models/infrastructure/network-cable.glb",
+      "status": "pending",
+      "tripo_task_id": null,
+      "polycount": null,
+      "texture_info": null,
+      "optimized": false,
+      "source": "Tripo Studio (pending)"
+    }
+  ]
+}

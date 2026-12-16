@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "tripo": {
+      "serverUrl": "https://msapi.tripo3d.ai/mcp"
+    }
+  }
+}
