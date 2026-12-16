@@ -1,7 +1,7 @@
 /** Each mission has its own surface and its own set of Tripo models. The first one is the thumbnail. */
 export const THEMES: Record<string, string> = {
-  "phishing-street": "bg-[#ffd9bd] text-ink", "identity-vault": "bg-[#dcd2ff] text-ink",
-  "network-control": "bg-night text-white", "privacy-lab": "bg-[#c5e9e4] text-ink",
+  "phishing-street": "bg-[var(--mission-phishing)] text-ink", "identity-vault": "bg-[var(--nova-surface)] text-ink",
+  "network-control": "bg-night text-white", "privacy-lab": "bg-[var(--mission-privacy)] text-ink",
 };
 
 export const MISSION_ASSETS: Record<string, string[]> = {

@@ -44,8 +44,9 @@ export default function AssetViewer({ ids, className = "", size = 2.4, spin = tr
   if (assets && ready.length === 0) return <div className={`grid place-items-center ${className}`}><Poster asset={list[0]} /></div>;
   return (
     <div className={`relative ${className}`} role="img" aria-label={ready.map((a) => a.name).join(", ") || "Loading 3D model"}>
-      {!loaded && <span className="pointer-events-none absolute inset-0 grid place-items-center text-xs opacity-60">Loading model…</span>}
       <Boundary fallback={<Poster asset={ready[0]} className="h-full w-full" />}>
+        <>
+          {!loaded && <span className="pointer-events-none absolute inset-0 grid place-items-center text-xs opacity-60">Loading model…</span>}
         <Canvas camera={{ position: [0, size, size * 1.95 + (ready.length - 1) * size * 0.75], fov: 34 }} dpr={[1, 1.75]} onCreated={({ camera }) => camera.lookAt(0, size * 0.45, 0)}>
           <StudioLight />
           <Suspense fallback={null}>
@@ -58,6 +59,7 @@ export default function AssetViewer({ ids, className = "", size = 2.4, spin = tr
           </Suspense>
           <OrbitControls target={[0, size * 0.45, 0]} enableZoom={false} enablePan={false} autoRotate={spin && !stillness()} autoRotateSpeed={ready.length > 1 ? 0.5 : 1.4} minPolarAngle={Math.PI / 3.2} maxPolarAngle={Math.PI / 2.1} />
         </Canvas>
+        </>
       </Boundary>
     </div>
   );

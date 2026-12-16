@@ -28,7 +28,7 @@ function Analyst() {
     <>
       <div className="stage mb-8 grid items-center gap-6 p-6 md:grid-cols-[auto_1fr] md:p-8">
         <AssetViewer ids={["nova-core"]} float className="h-52 w-full md:w-64" />
-        <div><p className="eyebrow !text-[#c3b3ff]">NOVA · AI security analyst</p><h1 className="display mt-2 text-4xl md:text-5xl">Ask about real findings, not generic security.</h1>
+        <div><p className="eyebrow !text-[var(--nova-on-night)]">NOVA · AI security analyst</p><h1 className="display mt-2 text-4xl md:text-5xl">Ask about real findings, not generic security.</h1>
           <p className="mt-2 max-w-2xl text-white/70">NOVA only explains detections, scores and scan results this app has computed. Mode: <b className="text-white">{health.data?.nova_provider === "gemini" ? "Live AI (Gemini)" : "Demo mode (no API key configured)"}</b></p></div>
       </div>
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-[360px_minmax(0,1fr)]">

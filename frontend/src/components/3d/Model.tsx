@@ -34,6 +34,9 @@ export function Model({ path, size, opacity = 1 }: { path: string; size: number;
   );
 }
 
+/** three.js cannot parse var(--token), so resolve it from the document. Client only. */
+export const cssColor = (value: string) => (value.startsWith("var(") ? getComputedStyle(document.documentElement).getPropertyValue(value.slice(4, -1)).trim() : value);
+
 /** Neutral studio reflections generated locally, so PBR materials read well without downloading an HDR. */
 export function StudioLight() {
   const gl = useThree((s) => s.gl), get = useThree((s) => s.get);
@@ -48,7 +51,7 @@ export function StudioLight() {
     <>
       <ambientLight intensity={0.25} />
       <directionalLight position={[5, 9, 6]} intensity={1.1} />
-      <directionalLight position={[-7, 4, -5]} intensity={0.7} color="#9db4ff" />
+      <directionalLight position={[-7, 4, -5]} intensity={0.7} color={cssColor("var(--light-cool)")} />
     </>
   );
 }

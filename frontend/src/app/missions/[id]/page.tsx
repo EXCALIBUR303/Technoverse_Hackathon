@@ -47,16 +47,16 @@ export default function MissionRun() {
           <div className="mb-4 flex items-center justify-between text-sm text-ink3"><span>Task {i + 1} of {m.step_count}</span><div className="h-1.5 w-40 rounded-full bg-surface2"><div className="h-1.5 rounded-full bg-brand" style={{ width: `${((i + (fb ? 1 : 0)) / m.step_count) * 100}%` }} /></div></div>
           <h2 className="text-xl font-semibold">{step.prompt}</h2>
           {step.kind === "email" && <div className="mt-4 rounded-2xl border border-line bg-surface2 p-4 text-sm"><p><b>From:</b> {s(art.from)}</p><p><b>Subject:</b> {s(art.subject)}</p><p className="mt-3">{s(art.body)}</p></div>}
-          {step.kind === "log" && <pre className="mt-4 overflow-x-auto rounded-2xl bg-night p-4 font-mono text-xs leading-6 text-emerald-200">{lines.join("\n")}</pre>}
+          {step.kind === "log" && <pre className="mt-4 overflow-x-auto rounded-2xl bg-night p-4 font-mono text-xs leading-6 text-goodonnight">{lines.join("\n")}</pre>}
           {s(art.context) && <p className="mt-3 text-sm text-ink2">{s(art.context)}</p>}
           {s(art.app) && <p className="mt-3 rounded-xl bg-surface2 p-3 text-sm">App under review: <b>{s(art.app)}</b></p>}
           <fieldset className="mt-5 grid gap-2" disabled={!!fb}><legend className="sr-only">Choices</legend>
             {step.choices.map((c) => {
-              const state = fb ? (c.id === fb.correct_choice ? "border-good bg-emerald-50" : c.id === choice ? "border-bad bg-red-50" : "border-line") : c.id === choice ? "border-ink bg-surface2" : "border-line hover:bg-surface2";
-              return <label key={c.id} className={`flex cursor-pointer items-center gap-3 rounded-2xl border p-3 text-sm ${state}`}><input type="radio" name="c" className="accent-[#0e1630]" checked={choice === c.id} onChange={() => setChoice(c.id)} />{c.label}</label>;
+              const state = fb ? (c.id === fb.correct_choice ? "border-good bg-goodsoft" : c.id === choice ? "border-bad bg-badsoft" : "border-line") : c.id === choice ? "border-ink bg-surface2" : "border-line hover:bg-surface2";
+              return <label key={c.id} className={`flex cursor-pointer items-center gap-3 rounded-2xl border p-3 text-sm ${state}`}><input type="radio" name="c" className="accent-ink" checked={choice === c.id} onChange={() => setChoice(c.id)} />{c.label}</label>;
             })}
           </fieldset>
-          {fb && <p role="status" className={`mt-4 rounded-2xl p-4 text-sm ${fb.correct ? "bg-emerald-50 text-emerald-900" : "bg-red-50 text-red-900"}`}><b>{fb.correct ? "Correct." : "Not quite."}</b> {fb.explanation}</p>}
+          {fb && <p role="status" className={`mt-4 rounded-2xl p-4 text-sm ${fb.correct ? "bg-goodsoft text-gooddeep" : "bg-badsoft text-baddeep"}`}><b>{fb.correct ? "Correct." : "Not quite."}</b> {fb.explanation}</p>}
           <div className="mt-5 flex justify-end">{fb ? <Button onClick={next}>{i + 1 >= m.step_count ? "See results" : "Next task"}</Button> : <Button onClick={submit} disabled={!choice}>Check answer</Button>}</div>
         </div>
       )}

@@ -22,7 +22,7 @@ export function NetworkMap({ devices, edges, selected, onSelect, highlight = [],
           const pa = pos(A, compact), pb = pos(B, compact);
           const hot = highlight.includes(a) && highlight.includes(b);
           const dim = focus && sel && !(near.has(a) && near.has(b));
-          return <line key={a + b} x1={pa.x} y1={pa.y} x2={pb.x} y2={pb.y} vectorEffect="non-scaling-stroke" strokeWidth={hot ? 2.5 : 1.5} strokeDasharray={hot ? "0" : "4 4"} stroke={hot ? "#7c5cff" : dark ? "#3b4670" : "#cfc8bc"} opacity={dim ? 0.25 : 1} />;
+          return <line key={a + b} x1={pa.x} y1={pa.y} x2={pb.x} y2={pb.y} vectorEffect="non-scaling-stroke" strokeWidth={hot ? 2.5 : 1.5} strokeDasharray={hot ? "0" : "4 4"} style={{ stroke: hot ? "var(--status-isolated)" : dark ? "var(--map-link)" : "var(--map-link-light)" }} opacity={dim ? 0.25 : 1} />;
         })}
       </svg>
       {devices.map((d) => {
@@ -32,7 +32,7 @@ export function NetworkMap({ devices, edges, selected, onSelect, highlight = [],
           <button key={d.device_id} onClick={() => onSelect?.(d.device_id)} aria-pressed={on} aria-label={`${d.name}, ${d.status}, score ${Math.round(d.score)}`} data-motion
             style={{ left: `${p.x}%`, top: `${p.y}%`, opacity: dim ? 0.3 : 1, borderColor: on || hi ? c : undefined }}
             className={`absolute flex ${compact ? "w-[84px] gap-0.5 px-1 py-1.5" : "w-[110px] gap-1 px-2 py-2 md:w-[128px]"} -translate-x-1/2 -translate-y-1/2 flex-col items-center rounded-2xl border text-center ${dark ? "border-white/10 bg-night2/90 text-white hover:bg-night2" : "border-line bg-surface hover:bg-surface2"} ${on ? "ring-2 ring-offset-2 ring-offset-transparent" : ""} ${hi ? "shadow-[0_0_0_4px_rgba(124,92,255,.2)]" : ""}`}>
-            <span className={`relative grid place-items-center rounded-xl ${compact ? "h-7 w-7" : "h-9 w-9"}`} style={{ background: c + "22", color: c }}>
+            <span className={`relative grid place-items-center rounded-xl ${compact ? "h-7 w-7" : "h-9 w-9"}`} style={{ background: `color-mix(in srgb, ${c} 13%, transparent)`, color: c }}>
               <Icon className="h-5 w-5" /><span className="absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-full border-2 border-white" style={{ background: c }} />
             </span>
             <span className={`font-semibold leading-tight ${compact ? "text-[10px]" : "text-[11px] md:text-xs"}`}>{d.name}</span>

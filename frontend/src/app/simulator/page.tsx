@@ -88,7 +88,7 @@ function Simulator() {
             <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-3 p-5 text-center">
               <div><p className="eyebrow !text-white/50">Before</p><p className="display tabular text-5xl md:text-7xl">{sim ? Math.round(sim.device.before.score) : Math.round(device.score)}</p><p className="mt-1 text-xs text-white/60">{sim?.device.before.risk.label ?? device.risk.label} risk</p></div>
               <div>
-                <p className={`tabular rounded-full px-4 py-1.5 font-display text-2xl font-bold ${!sim || sim.device.delta === 0 ? "bg-white/10 text-white/60" : sim.device.delta > 0 ? "bg-[#1fce9d] text-night" : "bg-[#ff6b70] text-night"}`} aria-live="polite">{sim ? `${sim.device.delta > 0 ? "+" : ""}${sim.device.delta}` : "…"}</p>
+                <p className={`tabular rounded-full px-4 py-1.5 font-display text-2xl font-bold ${!sim || sim.device.delta === 0 ? "bg-white/10 text-white/60" : sim.device.delta > 0 ? "bg-[var(--delta-up)] text-night" : "bg-[var(--delta-down)] text-night"}`} aria-live="polite">{sim ? `${sim.device.delta > 0 ? "+" : ""}${sim.device.delta}` : "…"}</p>
                 <ArrowRight className="mx-auto mt-2 h-5 w-5 text-white/40" />
               </div>
               <div><p className="eyebrow !text-white/50">After (proposed)</p><p className="display tabular text-5xl md:text-7xl">{sim ? Math.round(sim.device.after.score) : Math.round(device.score)}</p><p className="mt-1 text-xs text-white/60">{sim?.device.after.risk.label ?? device.risk.label} risk</p></div>

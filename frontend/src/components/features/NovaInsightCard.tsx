@@ -14,7 +14,7 @@ export function NovaInsightCard({ className = "" }: { className?: string }) {
   if (error || !data) return <ErrorBox error={error ?? "no data"} />;
   const n = data.nova;
   return (
-    <section aria-labelledby="nova-insight" className={`relative flex flex-col overflow-hidden rounded-[28px] rounded-tl-[72px] bg-[#dcd2ff] p-6 text-ink ${className}`}>
+    <section aria-labelledby="nova-insight" className={`relative flex flex-col overflow-hidden rounded-[28px] rounded-tl-[72px] bg-[var(--nova-surface)] p-6 text-ink ${className}`}>
       <div className="flex items-center gap-3 pl-4">
         <span className="grid h-11 w-11 place-items-center rounded-full bg-night text-white"><Sparkles className="h-5 w-5" /></span>
         <div>

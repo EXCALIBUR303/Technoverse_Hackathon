@@ -31,8 +31,8 @@ export function TopNav() {
         <Link href="/" className="flex shrink-0 items-center gap-2.5 rounded-full py-0.5 pl-0.5 pr-3" aria-label={`${BRAND.name} ${BRAND.suffix} home`}>
           <span aria-hidden className="grid h-9 w-9 place-items-center rounded-full bg-ink">
             <svg viewBox="0 0 24 24" className="h-5 w-5">
-              <path d="M12 2.5 20 6v6c0 4.6-3.2 8-8 9.5C7.2 20 4 16.6 4 12V6Z" fill="none" stroke="#ff7a2f" strokeWidth="2.2" strokeLinejoin="round" />
-              <path d="m8.5 12 2.5 2.5 4.5-5" fill="none" stroke="#fff" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+              <path d="M12 2.5 20 6v6c0 4.6-3.2 8-8 9.5C7.2 20 4 16.6 4 12V6Z" fill="none" style={{ stroke: "var(--brand)" }} strokeWidth="2.2" strokeLinejoin="round" />
+              <path d="m8.5 12 2.5 2.5 4.5-5" fill="none" stroke="white" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
           </span>
           <span className="font-display text-[17px] font-bold tracking-tight">{BRAND.name} <span className="text-brandink">{BRAND.suffix}</span></span>

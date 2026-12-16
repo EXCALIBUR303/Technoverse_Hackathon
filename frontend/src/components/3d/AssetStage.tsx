@@ -15,7 +15,7 @@ import { Minus, Plus, RotateCcw } from "lucide-react";
 import type { Device } from "@/lib/api";
 import { statusColor } from "@/components/ui/primitives";
 import { useManifest, type AssetEntry } from "./useManifest";
-import { Model, StudioLight } from "./Model";
+import { cssColor, Model, StudioLight } from "./Model";
 
 export const KIND_TO_ASSET: Record<string, string> = { core: "network-core", firewall: "firewall", gateway: "gateway-router", auth: "auth-gateway", server: "server-rack", storage: "data-vault", workstation: "workstation", cloud: "cloud-infra" };
 type Spread = readonly [x: number, z: number];
@@ -110,7 +110,7 @@ function Slot({ d, assets, dim, onSelect, spread }: { d: Device; assets: AssetEn
       )}
       {beacon && <group position={[size * 0.55, 0, size * 0.25]}><Suspense fallback={null}><Model path={beacon.path} size={0.8} opacity={dim ? 0.18 : 1} /></Suspense></group>}
       {gate && <group position={[-size * 0.55, 0, size * 0.25]}><Suspense fallback={null}><Model path={gate.path} size={1.2} /></Suspense></group>}
-      {d.status !== "healthy" && !dim && <pointLight position={[0, 0.5, 1.2]} color={c} intensity={5} distance={3.4} />}
+      {d.status !== "healthy" && !dim && <pointLight position={[0, 0.5, 1.2]} color={cssColor(c)} intensity={5} distance={3.4} />}
     </group>
   );
 }
@@ -134,13 +134,13 @@ export default function AssetStage({ devices, edges = [], selected, onSelect, fo
       <svg ref={svg} className="pointer-events-none absolute inset-0 h-full w-full" aria-hidden>
         {edges.map(([a, b]) => {
           const hot = !!sel && (a === sel.device_id || b === sel.device_id);
-          return <line key={a + b} data-edge={`${a}|${b}`} stroke={hot ? "#8fb0ff" : "#46558a"} strokeWidth={hot ? 2 : 1.2} strokeDasharray={hot ? undefined : "3 6"} opacity={focus && sel && !hot ? 0.15 : 0.9} />;
+          return <line key={a + b} data-edge={`${a}|${b}`} style={{ stroke: hot ? "var(--link-hot)" : "var(--link-idle)" }} strokeWidth={hot ? 2 : 1.2} strokeDasharray={hot ? undefined : "3 6"} opacity={focus && sel && !hot ? 0.15 : 0.9} />;
         })}
         {devices.map((d) => {
           const c = statusColor(d.status), on = d.device_id === selected;
           return (
             <g key={d.device_id} data-halo={d.device_id} opacity={focus && sel && !near.has(d.device_id) ? 0.15 : 1}>
-              <ellipse fill={c} fillOpacity={on ? 0.28 : 0.12} stroke={c} strokeWidth={on ? 2.5 : 1} strokeOpacity={on ? 1 : 0.65} />
+              <ellipse style={{ fill: c, stroke: c }} fillOpacity={on ? 0.28 : 0.12} strokeWidth={on ? 2.5 : 1} strokeOpacity={on ? 1 : 0.65} />
             </g>
           );
         })}

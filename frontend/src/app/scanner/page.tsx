@@ -17,7 +17,7 @@ export default function Scanner() {
       <PageHeader eyebrow="Security Scanner" title="Find risky configuration patterns">Paste a config or <code>.env</code> file (sample data only — do not paste real secrets). Matches are found with regex rules; secrets are masked and fingerprinted with SHA-256.</PageHeader>
       <div className="grid gap-6 lg:grid-cols-2">
         <section className="card p-5"><label htmlFor="cfg" className="eyebrow">Configuration</label>
-          <textarea id="cfg" value={text} onChange={(e) => setText(e.target.value)} spellCheck={false} className="mt-2 h-96 w-full rounded-xl border border-line bg-night p-4 font-mono text-xs leading-6 text-emerald-100" />
+          <textarea id="cfg" value={text} onChange={(e) => setText(e.target.value)} spellCheck={false} className="mt-2 h-96 w-full rounded-xl border border-line bg-night p-4 font-mono text-xs leading-6 text-goodonnight" />
           <div className="mt-3 flex flex-wrap gap-2"><Button onClick={run}>Start security scan</Button>
             <label className="cursor-pointer rounded-full border border-line px-5 py-2.5 text-sm font-medium hover:bg-surface2">Load file<input type="file" className="sr-only" accept=".env,.txt,.cfg,.ini,.yml,.yaml,.json" onChange={async (e) => { const f = e.target.files?.[0]; if (f) setText(await f.text()); }} /></label>
             {res && <Button variant="violet" onClick={explain}>Ask NOVA to explain</Button>}</div>{err && <p role="alert" className="mt-2 text-sm text-bad">{err}</p>}</section>
