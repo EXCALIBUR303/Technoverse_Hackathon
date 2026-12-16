@@ -39,11 +39,16 @@ export function useApi<T>(path: string | null) {
   const [data, setData] = useState<T | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
-  const load = useCallback(() => {
+  const [tick, setTick] = useState(0);
+  useEffect(() => {
     if (!path) return;
-    setLoading(true);
-    api<T>(path).then((d) => { setData(d); setError(null); }).catch((e: Error) => setError(e.message)).finally(() => setLoading(false));
-  }, [path]);
-  useEffect(() => { load(); }, [load]);
-  return { data, error, loading, reload: load, setData };
+    let live = true;
+    api<T>(path)
+      .then((d) => { if (live) { setData(d); setError(null); } })
+      .catch((e: Error) => { if (live) setError(e.message); })
+      .finally(() => { if (live) setLoading(false); });
+    return () => { live = false; };
+  }, [path, tick]);
+  const reload = useCallback(() => setTick((t) => t + 1), []);
+  return { data, error, loading, reload, setData };
 }
