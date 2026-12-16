@@ -8,15 +8,16 @@
 ## Verified in the local session (2026-12-16, macOS)
 - Backend `pytest`: 10 passed (3 deprecation warnings).
 - Frontend: `tsc --noEmit`, `eslint src`, `next build` clean.
-- Browser smoke on the production build with system Chrome: 32/32.
+- Browser smoke with system Chrome: 32/32 on the production build and on `next dev`. Use `http://localhost:3000` for
+  dev; Next blocks dev resources on `127.0.0.1`, so the page does not become interactive there.
 - axe (WCAG 2 A/AA rules) on 14 routes at 1440 and 390 px: 0 violations. Automated rules only, not a manual audit.
 - No horizontal overflow or console errors on 10 screens at 1440, 768 and 390 px.
 
 ## Design review
-A fresh-context reviewer judging screenshots only scored the redesign 6/10. Its two P0 and five P1 findings were fixed
-afterwards; there was **no second scoring pass**. Still open (P2/P3): ON/OFF text beside simulator toggles, one rounding
-rule for scores, sticky side panels, label crowding on mid-width 3D stages, two reset controls on the 3D world,
-developer wording ("no API key", `shared/scoring-rules.json`) in learner-facing copy.
+Fresh-context reviewers judged screenshots only: 6/10 on the first pass, 7.5/10 on the second (no P0, three P1).
+Those three P1s were then fixed. Still open (P2): one rounding and wording rule for scores and setting values,
+"Reset view" wrapping on phones and duplicating the stage reset icon, the two "Gateway" short labels on phones,
+differing "Ask NOVA" button styles, sticky side panels, developer wording in learner-facing copy.
 
 ## Not done / needs you
 | Item | State |
@@ -26,7 +27,6 @@ developer wording ("no API key", `shared/scoring-rules.json`) in learner-facing 
 | Motion Plus | Deferred by design |
 | Auth / multi-user | Not implemented (single demo workspace) |
 | Rigged / animated models | None |
-| Dev server (`npm run dev`) | Not checked in the local session; only the production build |
 
 ## Implementation notes
 - 3D labels are plain DOM buttons positioned by the same projection that draws the SVG links. drei `<Html>` was
