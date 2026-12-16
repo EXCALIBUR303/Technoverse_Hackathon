@@ -45,7 +45,14 @@ function Simulator() {
   const rs = rules.data.settings;
   const dirty = Object.keys(proposed).length > 0;
   // While changes are proposed, the selected device's halo and score preview them.
-  const preview = devs.data.devices.map((d) => (d.device_id !== deviceId || !dirty || !sim ? d : { ...d, score: sim.device.after.score, status: sim.device.after.risk.id === "low" ? "healthy" as const : sim.device.after.risk.id === "moderate" ? "warning" as const : "critical" as const }));
+  // The alert level follows the backend rule (_device_status): open incidents count, not only the new risk.
+  const preview = devs.data.devices.map((d) => {
+    if (d.device_id !== deviceId || !dirty || !sim) return d;
+    const risk = sim.device.after.risk.id;
+    const status = d.status === "isolated" ? "isolated" as const : risk === "critical" || d.open_incidents.some((i) => i.severity === "critical") ? "critical" as const
+      : d.open_incidents.length || risk === "high" || risk === "moderate" ? "warning" as const : "healthy" as const;
+    return { ...d, score: sim.device.after.score, status };
+  });
   const toggle = (k: string) => setProposed((p) => { const n = { ...p }; const cur = k in n ? n[k] : device.config[k]; const next = !cur; if (next === device.config[k]) delete n[k]; else n[k] = next; return n; });
 
   const apply = async () => { const r = await post<Devices>("/simulate/apply", { device_id: deviceId, config: proposed }); devs.setData(r); setProposed({}); setMsg("Applied to the simulation. The network map and overview now use this configuration."); };

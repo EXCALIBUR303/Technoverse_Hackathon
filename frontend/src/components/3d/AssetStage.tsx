@@ -20,6 +20,8 @@ import { cssColor, Model, StudioLight } from "./Model";
 export const KIND_TO_ASSET: Record<string, string> = { core: "network-core", firewall: "firewall", gateway: "gateway-router", auth: "auth-gateway", server: "server-rack", storage: "data-vault", workstation: "workstation", cloud: "cloud-infra" };
 type Spread = readonly [x: number, z: number];
 const WIDE: Spread = [7, 5.4], TALL: Spread = [4.6, 8]; // phones get a deeper, narrower floor
+const LEVELS = [["healthy", "Healthy"], ["warning", "Warning"], ["critical", "Critical"], ["isolated", "Isolated"]] as const;
+const why = (d: Device) => (d.status === "isolated" ? "Isolated in the simulation" : d.open_incidents.length ? `${d.open_incidents.length} open incident${d.open_incidents.length > 1 ? "s" : ""}` : d.status === "healthy" ? "No open incidents" : "Raised by configuration risk");
 const SHORT: Record<string, string> = { core: "Core", firewall: "Firewall", gateway: "Gateway", auth: "Identity", server: "Web", storage: "Vault", workstation: "Analyst", cloud: "Cloud" };
 const worldPos = (d: Device, s: Spread) => new Vector3(d.position[0] * s[0], 0, d.position[1] * s[1]);
 const sizeOf = (d: Device) => (d.kind === "core" ? 3.3 : 2.55);
@@ -159,7 +161,7 @@ export default function AssetStage({ devices, edges = [], selected, onSelect, fo
           {devices.map((d) => {
             const on = d.device_id === selected;
             return (
-              <button key={d.device_id} data-tag={d.device_id} onClick={() => onSelect(d.device_id)} aria-pressed={on} aria-label={`${d.name}, ${d.status}, score ${Math.round(d.score)}${hasModel(d) ? "" : ", 3D asset pending"}`}
+              <button key={d.device_id} data-tag={d.device_id} title={why(d)} onClick={() => onSelect(d.device_id)} aria-pressed={on} aria-label={`${d.name}, ${d.status}, score ${Math.round(d.score)}${hasModel(d) ? "" : ", 3D asset pending"}`}
                 style={{ visibility: "hidden", opacity: focus && sel && !near.has(d.device_id) ? 0.3 : 1 }}
                 className={`pointer-events-auto absolute left-0 top-0 flex items-center gap-1.5 whitespace-nowrap rounded-full border px-2.5 py-1 text-[11px] font-semibold ${on ? "z-10 border-white bg-white text-night" : "border-white/15 bg-night/85 text-white hover:border-white/50"}`}>
                 <span className="h-2 w-2 rounded-full" style={{ background: statusColor(d.status) }} /><span className={on ? "hidden" : "@xl:hidden"}>{on ? "" : SHORT[d.kind] ?? d.name}</span><span className={on ? "" : "hidden @xl:inline"}>{d.name}</span>
@@ -172,7 +174,12 @@ export default function AssetStage({ devices, edges = [], selected, onSelect, fo
       {assets && ready === 0 && <p className="absolute left-3 top-3 max-w-xs rounded-xl bg-black/40 px-3 py-2 text-[11px] text-white/80">No Tripo models are installed yet. See docs/3D_ASSET_PIPELINE.md.</p>}
       </div>
       <div className="flex shrink-0 items-center gap-3 px-3 pb-3 pt-1">
-        {labels && <p className="text-[11px] leading-snug text-white/60">Dot colour: alert level · Number: configuration score</p>}
+        {labels && (
+          <div className="text-xs leading-snug text-white/85">
+            <p className="flex flex-wrap gap-x-3 gap-y-0.5">{LEVELS.map(([id, name]) => <span key={id} className="flex items-center gap-1.5"><span className="h-2 w-2 rounded-full" style={{ background: statusColor(id) }} />{name}</span>)}</p>
+            <p className="mt-1 text-white/70">Dot: open incidents and risk · Number: configuration score</p>
+          </div>
+        )}
         <div className="ml-auto flex shrink-0 gap-1" role="group" aria-label="Camera controls">
           <button onClick={() => zoom(1)} aria-label="Zoom in" title="Zoom in" data-motion className={CAM}><Plus className="h-4 w-4" /></button>
           <button onClick={() => zoom(-1)} aria-label="Zoom out" title="Zoom out" data-motion className={CAM}><Minus className="h-4 w-4" /></button>
