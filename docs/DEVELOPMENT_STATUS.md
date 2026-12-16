@@ -16,5 +16,5 @@
 | Responsive QA | Mobile checked on overview only |
 | Mission 3D environments | Slots listed per mission; visuals are gradients until GLBs exist |
 
-## Model/process note
-Opus advisory review was requested; the advisor tool (configured as Opus 5.5) was consulted before implementation and before completion. No separate Antigravity/Gemini agents were used.
+## Process note
+An advisor review was used before implementation and before completion; findings were applied.

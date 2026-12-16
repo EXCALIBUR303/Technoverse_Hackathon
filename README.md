@@ -31,7 +31,7 @@ uvicorn app.main:app --port 8000          # http://localhost:8000/docs
 cd frontend && npm install && npm run dev  # http://localhost:3000  (proxies /api to :8000)
 ```
 Tests: `cd backend && pytest` · `cd frontend && npx tsc --noEmit && npx eslint src && npm run build` ·
-browser smoke: start both servers on the production build (`npm run build && npx next start`), then `node e2e/smoke.cjs`.
+browser smoke: start both servers on the production build (`npm run build && npx next start`), then `node e2e/smoke.cjs` (needs Playwright + Chromium installed locally: `npm i -D playwright && npx playwright install chromium`).
 
 ## Tripo Studio MCP (for the 3D assets)
 `.mcp.json` (Claude Code) and `.agents/mcp_config.json` (Antigravity) point at `https://msapi.tripo3d.ai/mcp`, and the
