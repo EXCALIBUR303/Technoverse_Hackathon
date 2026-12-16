@@ -1,0 +1,102 @@
+{
+  "version": "1.0",
+  "disclaimer": "Educational scoring model for training simulations. Not a certified security audit or vulnerability scan.",
+  "risk_levels": [
+    {"id": "low", "label": "Low", "min_score": 85},
+    {"id": "moderate", "label": "Moderate", "min_score": 65},
+    {"id": "high", "label": "High", "min_score": 40},
+    {"id": "critical", "label": "Critical", "min_score": 0}
+  ],
+  "settings": {
+    "debug": {
+      "label": "DEBUG mode",
+      "secure_value": false,
+      "weight": 18,
+      "why": "Debug mode can leak stack traces, environment variables and internal paths to anyone who triggers an error.",
+      "fix": "Set DEBUG=false in production."
+    },
+    "mfa": {
+      "label": "Multi-factor authentication",
+      "secure_value": true,
+      "weight": 22,
+      "why": "Without MFA, a single stolen or guessed password is enough to take over an account.",
+      "fix": "Require MFA for all interactive and administrative logins."
+    },
+    "rate_limiting": {
+      "label": "Rate limiting",
+      "secure_value": true,
+      "weight": 14,
+      "why": "Unlimited attempts make brute-force and credential-stuffing attacks practical.",
+      "fix": "Throttle repeated requests per account and per source IP."
+    },
+    "https_enforced": {
+      "label": "HTTPS / TLS enforcement",
+      "secure_value": true,
+      "weight": 18,
+      "why": "Plain HTTP lets anyone on the network path read or alter sessions and credentials.",
+      "fix": "Redirect HTTP to HTTPS and enable HSTS."
+    },
+    "admin_exposed": {
+      "label": "Administrative endpoint exposed",
+      "secure_value": false,
+      "weight": 16,
+      "why": "An admin interface reachable from the public internet gives attackers a high-value target.",
+      "fix": "Restrict admin endpoints to a VPN or an allow-listed network."
+    },
+    "security_headers": {
+      "label": "Security headers configured",
+      "secure_value": true,
+      "weight": 12,
+      "why": "Missing headers (CSP, X-Frame-Options, HSTS) weaken browser-side protections.",
+      "fix": "Add CSP, X-Content-Type-Options, X-Frame-Options and Referrer-Policy headers."
+    }
+  },
+  "attack_path_rules": [
+    {
+      "id": "AP-01",
+      "title": "Credential takeover of the admin console",
+      "severity": "critical",
+      "requires": ["mfa:off", "admin_exposed:on"],
+      "nodes": ["internet", "admin-endpoint", "password-guess", "admin-session"],
+      "narrative": "A publicly reachable admin endpoint with no second factor turns one guessed password into full administrative control.",
+      "fix_first": "mfa"
+    },
+    {
+      "id": "AP-02",
+      "title": "Unthrottled password guessing",
+      "severity": "high",
+      "requires": ["mfa:off", "rate_limiting:off"],
+      "nodes": ["internet", "login-form", "unlimited-guesses", "account"],
+      "narrative": "No MFA and no rate limit lets an attacker automate guesses against real accounts.",
+      "fix_first": "rate_limiting"
+    },
+    {
+      "id": "AP-03",
+      "title": "Information leak guides an attack on the admin console",
+      "severity": "high",
+      "requires": ["debug:on", "admin_exposed:on"],
+      "nodes": ["internet", "error-page", "leaked-config", "admin-endpoint"],
+      "narrative": "Debug output reveals internal paths and settings that make the exposed admin endpoint easier to target.",
+      "fix_first": "debug"
+    },
+    {
+      "id": "AP-04",
+      "title": "Session interception on the wire",
+      "severity": "high",
+      "requires": ["https_enforced:off", "security_headers:off"],
+      "nodes": ["shared-network", "plain-http", "stolen-session", "account"],
+      "narrative": "Without TLS or browser hardening headers, session cookies can be read or downgraded in transit.",
+      "fix_first": "https_enforced"
+    },
+    {
+      "id": "AP-05",
+      "title": "Exposed secret reaches the data vault",
+      "severity": "critical",
+      "requires": ["finding:hardcoded-secret", "finding:db-public"],
+      "nodes": ["repository", "leaked-secret", "public-database", "data-exposure"],
+      "narrative": "A committed credential combined with a publicly reachable database can expose stored data.",
+      "fix_first": "finding:hardcoded-secret"
+    }
+  ],
+  "scan_severity_weights": {"critical": 30, "high": 18, "medium": 9, "low": 4}
+}
