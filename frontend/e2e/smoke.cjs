@@ -85,6 +85,8 @@ const check = (name, ok, extra = "") => { results.push({ name, ok }); console.lo
 
   // Mission flow
   await page.goto(BASE + "/missions/phishing-street");
+  await page.locator("aside figure [role=img]").nth(1).waitFor();
+  check("mission scene shows its two extra models", (await page.locator("aside figure [role=img]").count()) === 2);
   for (const pick of ["Phishing", "https://hr.northwind.example/benefits", "Verify through a separate trusted channel and report it", "Likely legitimate"]) {
     await page.getByLabel(pick, { exact: true }).check(); await page.getByRole("button", { name: "Check answer" }).click();
     await page.getByRole("status").filter({ hasText: /Correct|Not quite/ }).waitFor();
@@ -92,6 +94,7 @@ const check = (name, ok, extra = "") => { results.push({ name, ok }); console.lo
   }
   await page.waitForURL(/results/); await page.getByText("Mission completed.").waitFor();
   check("mission: 4 tasks -> results with 100%", await vis(page.getByText("4 correct")));
+  check("results show the shield model", await vis(page.getByRole("img", { name: /shield/i })));
   await shot("mission-results");
   await page.goto(BASE + "/learning"); check("learning reflects completion", await vis(page.getByText("1 of 4 missions completed")));
 

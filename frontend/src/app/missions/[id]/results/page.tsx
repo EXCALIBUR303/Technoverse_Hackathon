@@ -1,8 +1,11 @@
 "use client";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
+import dynamic from "next/dynamic";
 import { post, useApi } from "@/lib/api";
 import { Badge, Button, ErrorBox, Loading, PageHeader, ScoreRing, SimulatedBanner } from "@/components/ui/primitives";
+
+const AssetViewer = dynamic(() => import("@/components/3d/AssetViewer"), { ssr: false, loading: () => <div className="h-40" /> });
 
 type Result = { title: string; status: string; score: number; correct: number; total: number; objectives: string[]; nova_feedback: string; next_mission: string | null;
   decisions: { step_id: string; prompt: string; choice: string | null; correct: boolean; correct_choice: string; explanation: string }[] };
@@ -17,7 +20,7 @@ export default function Results() {
     <>
       <PageHeader eyebrow="Mission results" title={data.title}>{data.status === "completed" ? "Mission completed." : `Not finished yet: ${data.correct}/${data.total} answered correctly so far.`}</PageHeader>
       <div className="grid gap-6 lg:grid-cols-[320px_1fr]">
-        <div className="card grid justify-items-center gap-3 self-start p-6"><ScoreRing score={data.score} label="Mission score" /><p className="text-sm">{data.correct} correct · {data.total - data.correct} to review</p>
+        <div className="card grid justify-items-center gap-3 self-start p-6">{data.status === "completed" && <AssetViewer ids={["digital-shield"]} size={2} className="stage h-40 w-full !rounded-2xl" />}<ScoreRing score={data.score} label="Mission score" /><p className="text-sm">{data.correct} correct · {data.total - data.correct} to review</p>
           {data.next_mission && <Link href={`/missions/${data.next_mission}`} className="w-full rounded-full bg-brand py-2.5 text-center text-sm font-semibold text-ink">Recommended next mission →</Link>}
           <Button variant="ghost" onClick={async () => { await post(`/missions/${id}/reset`); router.push(`/missions/${id}`); }}>Retry mission</Button></div>
         <div className="grid gap-4">
